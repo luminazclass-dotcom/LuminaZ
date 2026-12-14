@@ -1,0 +1,2299 @@
+```html
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LuminaZ" />
+  <title>LuminaZ App — Smart Tuition &amp; Student Portal</title>
+
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <link id="dynamic-manifest" rel="manifest" />
+
+  <!-- Self-contained LuminaZ SVG Brand Icon Data URL (used for header, login, PWA manifest & apple-touch-icon) -->
+  <script>
+    const LUMINAZ_ICON_DATA_URL = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+        <defs>
+          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1d6fa5"/>
+            <stop offset="55%" stop-color="#155382"/>
+            <stop offset="100%" stop-color="#0d3556"/>
+          </linearGradient>
+          <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fde047"/>
+            <stop offset="100%" stop-color="#eab308"/>
+          </linearGradient>
+          <linearGradient id="penGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#60a5fa"/>
+            <stop offset="100%" stop-color="#2563eb"/>
+          </linearGradient>
+          <filter id="softShadow" x="-10%" y="-10%" width="125%" height="125%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#06192a" flood-opacity="0.32"/>
+          </filter>
+        </defs>
+
+        <!-- Blue rounded app icon background -->
+        <rect x="28" y="28" width="456" height="456" rx="104" fill="url(#bgGrad)" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="4"/>
+
+        <!-- Sparkles around lightning & pen -->
+        <path d="M132 142 l5 14 14 5 -14 5 -5 14 -5-14 -14-5 14-5z" fill="#fde047"/>
+        <path d="M174 106 l3.5 9.5 9.5 3.5 -9.5 3.5 -3.5 9.5 -3.5-9.5 -9.5-3.5 9.5-3.5z" fill="#fef08a"/>
+        <path d="M362 288 l4 11 11 4 -11 4 -4 11 -4-11 -11-4 11-4z" fill="#fde047"/>
+
+        <!-- Open Book Group -->
+        <g filter="url(#softShadow)">
+          <!-- Book cover base -->
+          <path d="M92 222 Q174 206 256 226 Q338 206 420 222 L420 342 Q338 326 256 346 Q174 326 92 342 Z" fill="#1e3a8a" stroke="#0f172a" stroke-width="8" stroke-linejoin="round"/>
+          <!-- Left page -->
+          <path d="M104 214 Q182 198 256 222 L256 336 Q182 314 104 330 Z" fill="#fef9e7" stroke="#0f172a" stroke-width="7" stroke-linejoin="round"/>
+          <!-- Right page -->
+          <path d="M408 214 Q330 198 256 222 L256 336 Q330 314 408 330 Z" fill="#fffdf5" stroke="#0f172a" stroke-width="7" stroke-linejoin="round"/>
+          <!-- Center spine crease -->
+          <path d="M256 222 L256 338" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+
+          <!-- Cute smiling face on left page -->
+          <circle cx="156" cy="264" r="7.5" fill="#1e293b"/>
+          <circle cx="206" cy="264" r="7.5" fill="#1e293b"/>
+          <circle cx="153.5" cy="261.5" r="2.5" fill="#ffffff"/>
+          <circle cx="203.5" cy="261.5" r="2.5" fill="#ffffff"/>
+          <!-- Rosy cheeks -->
+          <ellipse cx="143" cy="276" rx="8" ry="4.5" fill="#fda4af" opacity="0.75"/>
+          <ellipse cx="219" cy="276" rx="8" ry="4.5" fill="#fda4af" opacity="0.75"/>
+          <!-- Happy smile -->
+          <path d="M167 276 Q181 292 195 276 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+
+          <!-- Lines on right page -->
+          <line x1="286" y1="246" x2="372" y2="236" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+          <line x1="286" y1="268" x2="366" y2="258" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+          <line x1="286" y1="290" x2="352" y2="282" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+        </g>
+
+        <!-- Yellow Lightning Bolt -->
+        <g filter="url(#softShadow)">
+          <polygon points="262,88 214,186 254,186 236,258 308,158 266,158" fill="url(#boltGrad)" stroke="#0f172a" stroke-width="7.5" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Fountain Pen -->
+        <g filter="url(#softShadow)" transform="translate(342, 198) rotate(28)">
+          <!-- Pen body -->
+          <rect x="-18" y="-96" width="36" height="122" rx="12" fill="url(#penGrad)" stroke="#0f172a" stroke-width="7"/>
+          <!-- Pen clip -->
+          <rect x="14" y="-82" width="7" height="68" rx="3.5" fill="#e2e8f0" stroke="#0f172a" stroke-width="4"/>
+          <!-- Collar band -->
+          <rect x="-20" y="22" width="40" height="12" rx="4" fill="#cbd5e1" stroke="#0f172a" stroke-width="5"/>
+          <!-- Nib -->
+          <polygon points="-17,34 17,34 0,88" fill="#e2e8f0" stroke="#0f172a" stroke-width="6" stroke-linejoin="round"/>
+          <circle cx="0" cy="54" r="3.5" fill="#0f172a"/>
+          <line x1="0" y1="57" x2="0" y2="86" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- 'LuminaZ' Wordmark with yellow 'Z' -->
+        <text x="256" y="424" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, sans-serif" font-size="74" font-weight="800" letter-spacing="-1.5" stroke="#0b253d" stroke-width="8" paint-order="stroke fill">
+          <tspan fill="#ffffff">Lumina</tspan><tspan fill="#facc15">Z</tspan>
+        </text>
+      </svg>
+    `);
+
+    (function setupBrandIconAndPWA() {
+      try {
+        const appleIcon = document.createElement('link');
+        appleIcon.rel = 'apple-touch-icon';
+        appleIcon.href = LUMINAZ_ICON_DATA_URL;
+        document.head.appendChild(appleIcon);
+
+        const favIcon = document.createElement('link');
+        favIcon.rel = 'icon';
+        favIcon.type = 'image/svg+xml';
+        favIcon.href = LUMINAZ_ICON_DATA_URL;
+        document.head.appendChild(favIcon);
+
+        const manifestObj = {
+          name: 'LuminaZ App — Smart Tuition & Student Portal',
+          short_name: 'LuminaZ',
+          description: 'Tuition & Student Portal with attendance, exam marks, fees, receipts, homework, and exam timetable.',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#f8fafc',
+          theme_color: '#0f172a',
+          orientation: 'portrait-primary',
+          icons: [
+            {
+              src: LUMINAZ_ICON_DATA_URL,
+              sizes: '512x512',
+              type: 'image/svg+xml',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const linkEl = document.getElementById('dynamic-manifest');
+        if (linkEl) linkEl.href = manifestUrl;
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+          const swCode = `
+            const CACHE_NAME = 'luminaz-portal-v8';
+            self.addEventListener('install', () => self.skipWaiting());
+            self.addEventListener('activate', (e) => {
+              e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))));
+              self.clients.claim();
+            });
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+      } catch (e) {
+        // Ignore PWA registration errors in restricted sandboxes
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Sinhala', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+    .pulse-dot { animation: pulseDot 2s infinite ease-in-out; }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-area, #print-area * { visibility: visible !important; }
+      #print-area {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        padding: 20px !important;
+        z-index: 99999 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="no-print fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="no-print sticky top-0 z-40 bg-slate-900 text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img id="header-brand-logo" alt="LuminaZ App Icon"
+          class="w-10 h-10 shrink-0 rounded-xl object-cover shadow-md border border-sky-400/30 bg-[#155382]" />
+        <div class="truncate">
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-none truncate">Lumina<span class="text-amber-400">Z</span></h1>
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">Cloud</span>
+          </div>
+          <p id="header-subtitle" class="text-[11px] text-slate-400 leading-tight mt-0.5 truncate">Tuition &amp; Student Portal</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="install-app-btn" onclick="triggerAppInstall()" title="Install LuminaZ App"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 transition flex items-center gap-1">
+          <span>📲</span><span class="hidden md:inline">Install App</span>
+        </button>
+
+        <button id="lang-toggle-btn" onclick="toggleLanguage()" title="Switch Language (සිංහල / English)"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 transition">
+          English
+        </button>
+
+        <button id="sync-status-btn" onclick="manualSync(true)" title="Click to sync now"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+          <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-400 pulse-dot"></span>
+          <span id="status-text" class="hidden sm:inline">Connecting...</span>
+        </button>
+
+        <button id="logout-btn" onclick="logout()" class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/30 transition">
+          Exit
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Diagnostic Banner for Supabase Sync Notices -->
+  <div id="diagnostic-banner" class="no-print hidden bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-xs text-amber-900">
+    <div class="max-w-5xl mx-auto flex items-start justify-between gap-3">
+      <div class="flex-1">
+        <p id="diagnostic-title" class="font-bold text-amber-950">⚠️ Supabase Sync Notice:</p>
+        <p id="diagnostic-message" class="mt-0.5 text-amber-800 break-words"></p>
+      </div>
+      <button onclick="document.getElementById('diagnostic-banner').classList.add('hidden')" class="px-2 py-1 rounded-lg bg-amber-200/70 font-semibold text-amber-950">✕</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="no-print flex-1 max-w-5xl w-full mx-auto px-4 py-5 pb-24">
+
+    <!-- 1. LOGIN SCREEN -->
+    <section id="login-view" class="max-w-md mx-auto mt-2 sm:mt-6">
+      <div class="glass-card rounded-3xl p-6 shadow-xl">
+        <div class="text-center mb-6">
+          <img id="login-brand-logo" alt="LuminaZ Logo"
+            class="w-20 h-20 mx-auto rounded-2xl object-cover shadow-lg border border-sky-200 mb-3 bg-[#155382]" />
+          <h2 id="login-heading" class="text-xl font-extrabold text-slate-900">ආයුබෝවන්! LuminaZ වෙත පිවිසෙන්න</h2>
+          <p id="login-subheading" class="text-xs text-slate-500 mt-1">ඔබගේ ගිණුම් වර්ගය තෝරා ඇතුළු වන්න</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-6">
+          <button type="button" id="tab-role-admin" onclick="switchLoginRole('admin')"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-indigo-600 shadow-sm">
+            👨‍🏫 ගුරු / Admin
+          </button>
+          <button type="button" id="tab-role-student" onclick="switchLoginRole('student')"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
+            🎓 ශිෂ්‍ය / දෙමාපිය
+          </button>
+        </div>
+
+        <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label id="admin-pin-label" class="block text-xs font-bold text-slate-700 mb-1.5">Admin මුරපදය (Admin PIN)</label>
+            <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="8" placeholder="••••" required
+              class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-center text-lg font-extrabold tracking-widest transition" />
+            <p id="admin-pin-hint" class="text-[11px] text-slate-400 mt-1.5 text-center">පෙරනිමි මුරපදය (Default PIN): <span class="font-bold text-slate-600">1234</span></p>
+          </div>
+          <button id="admin-login-btn" type="submit"
+            class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition">
+            Admin ලෙස පිවිසෙන්න →
+          </button>
+        </form>
+
+        <form id="student-login-form" onsubmit="handleStudentLogin(event)" class="hidden space-y-4">
+          <div>
+            <label id="student-id-label" class="block text-xs font-bold text-slate-700 mb-1.5">ශිෂ්‍ය අංකය (Student ID)</label>
+            <input type="text" id="student-id-input" placeholder="උදා: LZ-101" required
+              class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm font-bold uppercase transition" />
+          </div>
+          <div>
+            <label id="student-pin-label" class="block text-xs font-bold text-slate-700 mb-1.5">ශිෂ්‍ය PIN අංකය (4-Digit PIN)</label>
+            <input type="password" id="student-pin-input" inputmode="numeric" maxlength="6" placeholder="••••" required
+              class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-center text-lg font-extrabold tracking-widest transition" />
+          </div>
+          <button id="student-login-btn" type="submit"
+            class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition">
+            ශිෂ්‍ය වාර්තා බලන්න →
+          </button>
+          <p id="student-demo-hint" class="text-[11px] text-center text-slate-400">
+            පරීක්ෂා කිරීමට උදාහරණ: ID <span class="font-bold text-slate-600">LZ-101</span> | PIN <span class="font-bold text-slate-600">1111</span>
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. ADMIN DASHBOARD -->
+    <section id="admin-view" class="hidden space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="glass-card rounded-2xl p-4 shadow-sm">
+          <p id="stat-label-students" class="text-[11px] font-semibold text-slate-500">මුළු සිසුන් (Students)</p>
+          <p id="stat-total-students" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 shadow-sm">
+          <p id="stat-label-present" class="text-[11px] font-semibold text-slate-500">අද පැමිණීම (Present)</p>
+          <p id="stat-today-present" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 shadow-sm">
+          <p id="stat-label-income" class="text-[11px] font-semibold text-slate-500">මේ මාසේ ආදායම (Income)</p>
+          <p id="stat-month-income" class="text-xl sm:text-2xl font-extrabold text-indigo-600 mt-1">LKR 0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 shadow-sm">
+          <p id="stat-label-notices" class="text-[11px] font-semibold text-slate-500">දැන්වීම් (Notices)</p>
+          <p id="stat-notices-count" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Admin Tab Bar -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" onclick="switchAdminTab('students')" id="admintab-students" class="admin-nav-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition">👥 සිසුන් (Students)</button>
+        <button type="button" onclick="switchAdminTab('attendance')" id="admintab-attendance" class="admin-nav-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">📅 පැමිණීම (Attendance)</button>
+        <button type="button" onclick="switchAdminTab('marks')" id="admintab-marks" class="admin-nav-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">📝 ලකුණු (Marks)</button>
+        <button type="button" onclick="switchAdminTab('fees')" id="admintab-fees" class="admin-nav-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">💳 ගාස්තු &amp; ආදායම (Fees &amp; Income)</button>
+        <button type="button" onclick="switchAdminTab('homework')" id="admintab-homework" class="admin-nav-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">📚 ගෙදර වැඩ (Homework)</button>
+        <button type="button" onclick="switchAdminTab('exams')" id="admintab-exams" class="admin-nav-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">🗓️ Exam Schedule</button>
+        <button type="button" onclick="switchAdminTab('notices')" id="admintab-notices" class="admin-nav-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">📢 දැන්වීම් (Notices)</button>
+        <button type="button" onclick="switchAdminTab('settings')" id="admintab-settings" class="admin-nav-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">⚙️ Settings</button>
+      </div>
+
+      <!-- Students Panel -->
+      <div id="panel-students" class="admin-panel space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <input type="text" id="student-search-input" oninput="renderStudentsList()" placeholder="නම, ශිෂ්‍ය අංකය හෝ ශ්‍රේණිය අනුව සොයන්න..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-slate-200 bg-white text-xs sm:text-sm focus:border-indigo-500 outline-none" />
+            <span class="absolute left-3.5 top-2.5 text-slate-400">🔍</span>
+          </div>
+          <button type="button" onclick="openStudentModal()" id="add-student-btn"
+            class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-indigo-500/20 transition flex items-center justify-center gap-1.5">
+            <span>➕</span> නව ශිෂ්‍යයෙකු එක් කරන්න
+          </button>
+        </div>
+        <div id="students-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Attendance Panel -->
+      <div id="panel-attendance" class="admin-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 id="att-title" class="font-bold text-sm text-slate-900">දෛනික පැමිණීම සටහන් කිරීම</h3>
+            <p id="att-subtitle" class="text-xs text-slate-500">දිනය තෝරා සිසුන්ගේ පැමිණීම සලකුණු කරන්න</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="date" id="attendance-date-picker" onchange="renderAttendanceList()"
+              class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 outline-none" />
+            <button type="button" onclick="markAllPresent()" id="mark-all-present-btn" class="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold hover:bg-emerald-100">
+              සැම Present ✓
+            </button>
+          </div>
+        </div>
+        <div id="attendance-list-container" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Marks Panel -->
+      <div id="panel-marks" class="admin-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4">
+          <h3 id="marks-form-title" class="font-bold text-sm text-slate-900 mb-3">නව විභාග ලකුණු ඇතුළත් කිරීම</h3>
+          <form onsubmit="handleAddMark(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label id="mark-student-label" class="block text-[11px] font-bold text-slate-600 mb-1">ශිෂ්‍යයා තෝරන්න</label>
+              <select id="mark-student-select" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold outline-none"></select>
+            </div>
+            <div>
+              <label id="mark-exam-label" class="block text-[11px] font-bold text-slate-600 mb-1">විභාගයේ නම (Exam Name)</label>
+              <input type="text" id="mark-exam-name" placeholder="උදා: 1st Term Test / Monthly Paper 01" required
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold outline-none" />
+            </div>
+            <div>
+              <label id="mark-subject-label" class="block text-[11px] font-bold text-slate-600 mb-1">විෂය (Subject)</label>
+              <input type="text" id="mark-subject" placeholder="උදා: ගණිතය / Science / ICT" required
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold outline-none" />
+            </div>
+            <div class="flex gap-2 items-end">
+              <div class="flex-1">
+                <label id="mark-score-label" class="block text-[11px] font-bold text-slate-600 mb-1">ලකුණු (0 - 100)</label>
+                <input type="number" id="mark-score" min="0" max="100" placeholder="85" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none" />
+              </div>
+              <button id="save-mark-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">
+                Save ලකුණු
+              </button>
+            </div>
+          </form>
+        </div>
+        <div id="marks-history-container" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Fees & Income Panel -->
+      <div id="panel-fees" class="admin-panel hidden space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-4 shadow-md">
+            <p id="income-selected-month-label" class="text-[11px] font-semibold text-emerald-100">තෝරාගත් මාසයේ ආදායම</p>
+            <p id="income-selected-month-val" class="text-2xl font-extrabold mt-1">LKR 0</p>
+            <p id="income-paid-count-text" class="text-[11px] text-emerald-100 mt-1">0 / 0 Paid</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 shadow-sm border-l-4 border-l-amber-500">
+            <p id="income-pending-label" class="text-[11px] font-semibold text-slate-500">හිඟ ගාස්තු (Pending Fees)</p>
+            <p id="income-pending-val" class="text-2xl font-extrabold text-amber-600 mt-1">LKR 0</p>
+            <p id="income-unpaid-count-text" class="text-[11px] text-slate-400 mt-1">0 Unpaid</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 shadow-sm border-l-4 border-l-indigo-600">
+            <p id="income-total-alltime-label" class="text-[11px] font-semibold text-slate-500">සමස්ත එකතු කළ ආදායම (Total)</p>
+            <p id="income-total-alltime-val" class="text-2xl font-extrabold text-indigo-700 mt-1">LKR 0</p>
+            <p id="income-total-alltime-sub" class="text-[11px] text-slate-400 mt-1">All recorded months</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 id="fees-heading" class="font-bold text-sm text-slate-900">මාසික පන්ති ගාස්තු &amp; ආදායම් ගණනය</h3>
+            <p id="fees-subheading" class="text-xs text-slate-500">ගෙවීම් සලකුණු කර Receipt Print කරන්න හෝ WhatsApp/SMS Reminder යවන්න</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="month" id="fees-month-picker" onchange="renderFeesList()"
+              class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 outline-none" />
+            <button type="button" onclick="printIncomeReport()" id="print-income-btn"
+              class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition">
+              🖨️ Income PDF
+            </button>
+          </div>
+        </div>
+        <div id="fees-list-container" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Homework Panel -->
+      <div id="panel-homework" class="admin-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 id="hw-form-title" class="font-bold text-sm text-slate-900">📚 නව ගෙදර වැඩ (Homework) සකස් කරන්න</h3>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600">PDF &amp; Image</span>
+            </div>
+
+            <form onsubmit="handleCreateHomework(event)" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label id="hw-title-label" class="block text-[11px] font-bold text-slate-600 mb-1">මාතෘකාව (Homework Title)</label>
+                  <input type="text" id="hw-title" placeholder="උදා: Quadratic Equations Worksheet" required
+                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none" />
+                </div>
+                <div>
+                  <label id="hw-subject-label" class="block text-[11px] font-bold text-slate-600 mb-1">විෂය (Subject)</label>
+                  <input type="text" id="hw-subject" placeholder="උදා: ගණිතය / Mathematics" required
+                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label id="hw-grade-label" class="block text-[11px] font-bold text-slate-600 mb-1">ශ්‍රේණිය (Target Grade)</label>
+                  <select id="hw-grade" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold outline-none">
+                    <option value="All Grades">සියලුම ශ්‍රේණි (All Grades)</option>
+                    <option value="Grade 6">Grade 6</option>
+                    <option value="Grade 7">Grade 7</option>
+                    <option value="Grade 8">Grade 8</option>
+                    <option value="Grade 9">Grade 9</option>
+                    <option value="Grade 10">Grade 10</option>
+                    <option value="Grade 11 (O/L)" selected>Grade 11 (O/L)</option>
+                    <option value="Grade 12 (A/L)">Grade 12 (A/L)</option>
+                    <option value="Grade 13 (A/L)">Grade 13 (A/L)</option>
+                  </select>
+                </div>
+                <div>
+                  <label id="hw-due-label" class="block text-[11px] font-bold text-slate-600 mb-1">භාරදීමේ දිනය (Due Date)</label>
+                  <input type="date" id="hw-due-date" required
+                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label id="hw-desc-label" class="block text-[11px] font-bold text-slate-600 mb-1">ප්‍රශ්න / උපදෙස් (Questions &amp; Instructions)</label>
+                <textarea id="hw-questions" rows="5" placeholder="1. Solve x² + 5x + 6 = 0&#10;2. Draw the graph of y = 2x + 1&#10;3. Complete exercise 4.2 in workbook." required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs outline-none"></textarea>
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="submit" id="hw-save-btn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">💾 Save &amp; Publish</button>
+                <button type="button" onclick="downloadHomeworkImageFromForm()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">🖼️ Download Image (PNG)</button>
+                <button type="button" onclick="printHomeworkFromForm()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm">📄 Print / Save PDF</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <h3 id="hw-preview-title" class="font-bold text-sm text-slate-900">👁️ Homework Card Preview</h3>
+            <p id="hw-preview-sub" class="text-xs text-slate-500">පහත card එක Image (PNG) ලෙස බාගත කර WhatsApp හරහා සිසුන්ට යැවිය හැකියි</p>
+
+            <div id="hw-live-preview-card" class="rounded-2xl border-2 border-indigo-100 bg-gradient-to-br from-white via-slate-50 to-indigo-50/50 p-5 space-y-3 shadow-inner">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-600 text-white">LuminaZ Homework</span>
+                  <h4 id="preview-hw-title" class="text-base font-extrabold text-slate-900 mt-1.5">Worksheet Title</h4>
+                </div>
+                <div class="text-right text-xs">
+                  <p id="preview-hw-subject" class="font-bold text-indigo-700">Subject</p>
+                  <p id="preview-hw-grade" class="text-slate-500 font-semibold">Grade 11 (O/L)</p>
+                </div>
+              </div>
+              <pre id="preview-hw-questions" class="whitespace-pre-wrap font-sans text-xs text-slate-700 leading-relaxed min-h-[110px]">Questions &amp; instructions will appear here...</pre>
+              <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500 font-semibold">
+                <span id="preview-hw-due">Due: -</span>
+                <span>LuminaZ Tuition Portal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="homework-list-container" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Exam Schedule Panel -->
+      <div id="panel-exams" class="admin-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-sm text-slate-900">🗓️ Exam Schedule &amp; Timetable Builder</h3>
+              <p class="text-xs text-slate-500">විභාග දින සහ වේලාවන් සකස් කර Time Table එක PNG / PDF ලෙස බාගත කරන්න හෝ WhatsApp හරහා යවන්න</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="downloadExamTimetableImage()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">🖼️ Time Table Image</button>
+              <button type="button" onclick="printExamTimetablePdf()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm">📄 Time Table PDF</button>
+              <button type="button" onclick="shareExamTimetableWhatsApp()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">📲 Send WA Time Table</button>
+            </div>
+          </div>
+
+          <form onsubmit="handleAddExam(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">විභාග මාලාව (Exam Title)</label>
+              <input type="text" id="exam-title-input" placeholder="උදා: 1st Term Exam / Unit Test 02" required
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">ශ්‍රේණිය (Grade)</label>
+              <select id="exam-grade-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold outline-none">
+                <option value="All Grades">සියලුම ශ්‍රේණි (All Grades)</option>
+                <option value="Grade 6">Grade 6</option>
+                <option value="Grade 7">Grade 7</option>
+                <option value="Grade 8">Grade 8</option>
+                <option value="Grade 9">Grade 9</option>
+                <option value="Grade 10">Grade 10</option>
+                <option value="Grade 11 (O/L)" selected>Grade 11 (O/L)</option>
+                <option value="Grade 12 (A/L)">Grade 12 (A/L)</option>
+                <option value="Grade 13 (A/L)">Grade 13 (A/L)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">විෂය (Subject)</label>
+              <input type="text" id="exam-subject-input" placeholder="උදා: Mathematics / Science" required
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">දිනය (Exam Date)</label>
+              <input type="date" id="exam-date-input" required
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">ආරම්භය (Start)</label>
+                <input type="time" id="exam-start-input" value="08:30" required
+                  class="w-full px-2.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">අවසානය (End)</label>
+                <input type="time" id="exam-end-input" value="10:30" required
+                  class="w-full px-2.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none" />
+              </div>
+            </div>
+            <div class="flex gap-2 items-end">
+              <div class="flex-1">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">ශාලාව / Venue</label>
+                <input type="text" id="exam-venue-input" placeholder="Hall A / Online"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold outline-none" />
+              </div>
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">+ Add</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h4 class="font-extrabold text-sm text-slate-900">📋 Scheduled Exam Time Table</h4>
+            <select id="exam-filter-grade" onchange="renderExamsList()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none">
+              <option value="ALL">All Grades</option>
+              <option value="All Grades">All Grades Tag</option>
+              <option value="Grade 6">Grade 6</option>
+              <option value="Grade 7">Grade 7</option>
+              <option value="Grade 8">Grade 8</option>
+              <option value="Grade 9">Grade 9</option>
+              <option value="Grade 10">Grade 10</option>
+              <option value="Grade 11 (O/L)">Grade 11 (O/L)</option>
+              <option value="Grade 12 (A/L)">Grade 12 (A/L)</option>
+              <option value="Grade 13 (A/L)">Grade 13 (A/L)</option>
+            </select>
+          </div>
+          <div id="exams-list-container" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Notices Panel -->
+      <div id="panel-notices" class="admin-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4">
+          <h3 id="notices-form-title" class="font-bold text-sm text-slate-900 mb-3">නව පන්ති දැන්වීමක් පළ කරන්න</h3>
+          <form onsubmit="handleAddNotice(event)" class="space-y-3">
+            <input type="text" id="notice-title" placeholder="දැන්වීමේ මාතෘකාව (උදා: ලබන සෙනසුරාදා අමතර පන්තිය)" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none" />
+            <textarea id="notice-body" rows="3" placeholder="විස්තරය මෙහි ලියන්න..." required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs outline-none"></textarea>
+            <button id="publish-notice-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">
+              📢 දැන්වීම පළ කරන්න
+            </button>
+          </form>
+        </div>
+        <div id="notices-list-container" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Settings Panel -->
+      <div id="panel-settings" class="admin-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <h3 class="font-bold text-sm text-slate-900">💾 JSON Backup &amp; Restore</h3>
+          <p class="text-xs text-slate-500">සියලුම සිසුන්, පැමිණීම, ලකුණු සහ ගාස්තු දත්ත JSON ෆයිල් එකක් ලෙස Download කර තබා ගැනීමට හෝ Restore කිරීමට:</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportJsonBackup()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm">⬇️ Export Backup (.json)</button>
+            <label class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold cursor-pointer">
+              ⬆️ Restore Backup (.json)
+              <input type="file" accept=".json,application/json" onchange="importJsonBackup(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-3.5">
+          <h3 class="font-bold text-sm text-slate-900">🏫 Class &amp; Receipt Details (පන්ති සහ Receipt විස්තර)</h3>
+          <form onsubmit="handleSaveInstituteSettings(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">පන්තියේ නම (Class Name)</label>
+              <input type="text" id="setting-class-name" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">ගුරුවරයාගේ නම (Teacher Name)</label>
+              <input type="text" id="setting-teacher-name" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Next Due Date (ඊළඟ ගෙවීමේ දිනය)</label>
+              <input type="date" id="setting-next-due-date" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none" />
+            </div>
+            <div class="sm:col-span-3">
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">💾 Save Class &amp; Receipt Info</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <h3 class="font-bold text-sm text-slate-900">☁️ Supabase Cloud Database</h3>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+            <p><span class="font-bold text-slate-700">Project URL:</span> <span class="text-slate-600 break-all">https://aeykfabedbyvtrxeiljq.supabase.co</span></p>
+            <p><span class="font-bold text-slate-700">Target Table:</span> <span class="font-mono text-indigo-600 font-bold">public.students_data</span></p>
+            <p><span class="font-bold text-slate-700">Last Synced:</span> <span id="last-sync-time" class="text-slate-600">Not synced yet</span></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="manualSync(true)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">🔄 Sync Now (Push &amp; Pull)</button>
+            <button type="button" onclick="forcePushToSupabase()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">⬆️ Push Local Data to Cloud</button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <h3 class="font-bold text-sm text-slate-900">🔐 Admin PIN</h3>
+          <form onsubmit="handleChangeAdminPin(event)" class="flex gap-2 max-w-sm">
+            <input type="text" id="new-admin-pin" inputmode="numeric" maxlength="8" placeholder="New Admin PIN" required
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Update PIN</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STUDENT PORTAL -->
+    <section id="student-view" class="hidden space-y-5">
+      <div class="rounded-3xl bg-gradient-to-br from-[#1d6fa5] via-[#155382] to-[#0d3556] text-white p-5 sm:p-6 shadow-xl">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span id="sp-id-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold tracking-wider mb-2">LZ-101</span>
+            <h2 id="sp-name" class="text-xl sm:text-2xl font-extrabold leading-tight">Student Name</h2>
+            <p id="sp-grade" class="text-xs sm:text-sm text-sky-100 mt-1 font-medium">Grade 11</p>
+          </div>
+          <img id="student-portal-brand-logo" alt="LuminaZ Badge"
+            class="w-12 h-12 rounded-2xl object-cover bg-white/15 border border-white/25 shadow-md" />
+        </div>
+        <div class="mt-4 pt-4 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-sky-100">
+          <p>👨‍👩‍👧 <span id="sp-parent-label">භාරකරු (Guardian)</span>: <span id="sp-parent" class="font-bold text-white">-</span></p>
+          <p>📞 <span id="sp-phone-label">දුරකථන (Phone)</span>: <span id="sp-phone" class="font-bold text-white">-</span></p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div class="glass-card rounded-2xl p-3.5 text-center shadow-sm">
+          <p id="sp-att-label" class="text-[11px] font-semibold text-slate-500">පැමිණීම</p>
+          <p id="sp-att-percent" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">100%</p>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5 text-center shadow-sm">
+          <p id="sp-exams-label" class="text-[11px] font-semibold text-slate-500">විභාග</p>
+          <p id="sp-exams-count" class="text-xl sm:text-2xl font-extrabold text-indigo-600 mt-1">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5 text-center shadow-sm">
+          <p id="sp-fee-label" class="text-[11px] font-semibold text-slate-500">මේ මාසේ ගාස්තු</p>
+          <p id="sp-fee-status" class="text-sm sm:text-base font-extrabold text-emerald-600 mt-1.5">Paid ✓</p>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-2"><span>🗓️</span> විභාග කාලසටහන (Exam Time Table)</h3>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="downloadExamTimetableImage(document.getElementById('sp-grade').textContent)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">🖼️ Image</button>
+            <button type="button" onclick="printExamTimetablePdf(document.getElementById('sp-grade').textContent)" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">📄 PDF</button>
+          </div>
+        </div>
+        <div id="sp-exams-list" class="space-y-2"></div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 id="sp-hw-title" class="font-extrabold text-sm text-slate-900 flex items-center gap-2"><span>📚</span> ගෙදර වැඩ (Homework — PDF &amp; Image)</h3>
+        <div id="sp-homework-list" class="space-y-3"></div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 id="sp-marks-title" class="font-extrabold text-sm text-slate-900 flex items-center gap-2"><span>📝</span> විභාග ලකුණු (Exam Marks &amp; Grades)</h3>
+        <div id="sp-marks-list" class="space-y-2"></div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 id="sp-att-history-title" class="font-extrabold text-sm text-slate-900 flex items-center gap-2"><span>📅</span> පැමිණීමේ වාර්තාව (Attendance History)</h3>
+        <div id="sp-attendance-list" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 id="sp-fees-history-title" class="font-extrabold text-sm text-slate-900 flex items-center gap-2"><span>💳</span> පන්ති ගාස්තු ගෙවීම් (Fee Payment History)</h3>
+        <div id="sp-fees-list" class="space-y-2"></div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 id="sp-notices-title" class="font-extrabold text-sm text-slate-900 flex items-center gap-2"><span>📢</span> පන්ති දැන්වීම් (Class Announcements)</h3>
+        <div id="sp-notices-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Printable Area for Receipts, Reports, Homework & Timetables -->
+  <div id="print-area" class="hidden"></div>
+
+  <!-- Add / Edit Student Modal -->
+  <div id="student-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="student-modal-title" class="text-base font-extrabold text-slate-900">නව ශිෂ්‍යයෙකු එක් කරන්න</h3>
+        <button type="button" onclick="closeStudentModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      </div>
+
+      <form onsubmit="handleSaveStudent(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-student-original-id" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">ශිෂ්‍ය අංකය (Student ID)</label>
+            <input type="text" id="form-student-id" required placeholder="LZ-101"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold uppercase outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">ශිෂ්‍ය PIN (4-Digit)</label>
+            <input type="text" id="form-student-pin" inputmode="numeric" maxlength="6" required placeholder="1234"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">ශිෂ්‍යයාගේ සම්පූර්ණ නම (Student Name)</label>
+          <input type="text" id="form-student-name" required placeholder="උදා: කවිඳු පෙරේරා"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">ශ්‍රේණිය (Grade)</label>
+          <select id="form-student-grade" required
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold outline-none focus:border-indigo-500">
+            <option value="Grade 6">6 ශ්‍රේණිය (Grade 6)</option>
+            <option value="Grade 7">7 ශ්‍රේණිය (Grade 7)</option>
+            <option value="Grade 8">8 ශ්‍රේණිය (Grade 8)</option>
+            <option value="Grade 9">9 ශ්‍රේණිය (Grade 9)</option>
+            <option value="Grade 10">10 ශ්‍රේණිය (Grade 10)</option>
+            <option value="Grade 11 (O/L)" selected>11 ශ්‍රේණිය (Grade 11 - O/L)</option>
+            <option value="Grade 12 (A/L)">12 ශ්‍රේණිය (Grade 12 - A/L)</option>
+            <option value="Grade 13 (A/L)">13 ශ්‍රේණිය (Grade 13 - A/L)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">මව්පිය / භාරකරුගේ නම (Parent/Guardian Name)</label>
+          <input type="text" id="form-parent-name" required placeholder="උදා: සුනිල් පෙරේරා"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold outline-none focus:border-indigo-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">දුරකථන අංකය (Parent Phone)</label>
+            <input type="tel" id="form-parent-phone" placeholder="0771234567"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">මාසික ගාස්තුව (Fee LKR)</label>
+            <input type="number" id="form-monthly-fee" value="2500" required
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeStudentModal()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">අවලංගු කරන්න</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-500/25 transition">💾 Save කරන්න</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal (replaces native confirm()) -->
+  <div id="confirm-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-xs p-5 shadow-2xl text-center space-y-4">
+      <div class="w-11 h-11 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl font-bold">!</div>
+      <p id="confirm-modal-text" class="text-xs sm:text-sm font-bold text-slate-800">ඔබට මෙය ඉවත් කිරීමට අවශ්‍ය බව විශ්වාසද?</p>
+      <div class="flex gap-2">
+        <button type="button" onclick="resolveConfirm(false)" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">නැත</button>
+        <button type="button" onclick="resolveConfirm(true)" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">ඔව්, ඉවත් කරන්න</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION & CONSTANTS
+    // =========================================================================
+    const SUPABASE_URL = 'https://aeykfabedbyvtrxeiljq.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_W9PEtNxz4khp6HOXpIq_Ig_eBxs8kkD';
+    const TABLE_NAME = 'students_data';
+    const STATE_ROW_ID = 'luminaz_main_state';
+    const LOCAL_STORAGE_KEY = 'luminaz_app_state_v8';
+
+    function applyBrandLogos() {
+      ['header-brand-logo', 'login-brand-logo', 'student-portal-brand-logo'].forEach(id => {
+        const img = document.getElementById(id);
+        if (img) {
+          img.src = LUMINAZ_ICON_DATA_URL;
+          img.onerror = function () {
+            this.onerror = null;
+            this.src = LUMINAZ_ICON_DATA_URL;
+          };
+        }
+      });
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const tzOffset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - tzOffset).toISOString().slice(0, 10);
+    }
+
+    function getCurrentMonthISO() {
+      return getTodayISO().slice(0, 7);
+    }
+
+    const DEFAULT_STATE = {
+      lang: 'si',
+      adminPin: '1234',
+      className: 'LuminaZ Tuition Institute',
+      teacherName: 'LuminaZ Faculty',
+      nextDueDate: '',
+      students: [
+        { id: 'LZ-101', pin: '1111', name: 'කවිඳු පෙරේරා (Kavindu Perera)', grade: 'Grade 11 (O/L)', parentName: 'සුනිල් පෙරේරා', parentPhone: '0771234567', monthlyFee: 2500 },
+        { id: 'LZ-102', pin: '2222', name: 'සඳුනි සිල්වා (Sanduni Silva)', grade: 'Grade 11 (O/L)', parentName: 'නිමල් සිල්වා', parentPhone: '0719876543', monthlyFee: 2500 }
+      ],
+      attendance: { [getTodayISO()]: { 'LZ-101': 'present', 'LZ-102': 'present' } },
+      marks: [{ id: 'mk-1', studentId: 'LZ-101', examName: 'Monthly Test 01', subject: 'Mathematics', score: 84, date: getTodayISO() }],
+      fees: {
+        [getCurrentMonthISO()]: {
+          'LZ-101': { paid: true, amount: 2500, paidAt: getTodayISO(), receiptNo: 'RCP-1001' },
+          'LZ-102': { paid: false, amount: 2500, paidAt: null, receiptNo: null }
+        }
+      },
+      homework: [
+        { id: 'hw-1', title: 'Algebra & Quadratic Equations Practice', subject: 'Mathematics', grade: 'Grade 11 (O/L)', dueDate: getTodayISO(), questions: '1. Factorize: x² + 7x + 12\n2. Solve: 2x - 5 = 11\n3. Complete Workbook Page 24 & 25.' }
+      ],
+      exams: [
+        { id: 'ex-1', title: 'Term Test Schedule', grade: 'Grade 11 (O/L)', subject: 'Mathematics', examDate: getTodayISO(), startTime: '08:30', endTime: '10:30', venue: 'Main Hall A' }
+      ],
+      notices: [
+        { id: 'nt-1', title: 'LuminaZ Portal Activated', body: 'Students and parents can now check attendance, exam marks, monthly fees, and download homework sheets.', date: getTodayISO() }
+      ],
+      updatedAt: new Date().toISOString()
+    };
+
+    let appState = loadLocalState();
+    let sessionRole = null;
+    let loggedInStudentId = null;
+    let currentAdminTab = 'students';
+    let confirmResolver = null;
+    let deferredInstallPrompt = null;
+
+    // =========================================================================
+    // 2. BILINGUAL SUPPORT (SINHALA / ENGLISH)
+    // =========================================================================
+    const I18N = {
+      si: {
+        headerSub: 'Tuition & Student Portal',
+        loginHeading: 'ආයුබෝවන්! LuminaZ වෙත පිවිසෙන්න',
+        loginSubheading: 'ඔබගේ ගිණුම් වර්ගය තෝරා ඇතුළු වන්න',
+        tabAdmin: '👨‍🏫 ගුරු / Admin',
+        tabStudent: '🎓 ශිෂ්‍ය / දෙමාපිය',
+        adminPinLabel: 'Admin මුරපදය (Admin PIN)',
+        adminPinHint: 'පෙරනිමි මුරපදය (Default PIN):',
+        adminLoginBtn: 'Admin ලෙස පිවිසෙන්න →',
+        studentIdLabel: 'ශිෂ්‍ය අංකය (Student ID)',
+        studentPinLabel: 'ශිෂ්‍ය PIN අංකය (4-Digit PIN)',
+        studentLoginBtn: 'ශිෂ්‍ය වාර්තා බලන්න →',
+        studentDemoHint: 'පරීක්ෂා කිරීමට උදාහරණ:',
+        statStudents: 'මුළු සිසුන් (Students)',
+        statPresent: 'අද පැමිණීම (Present)',
+        statIncome: 'මේ මාසේ ආදායම (Income)',
+        statNotices: 'දැන්වීම් (Notices)',
+        tabBtnStudents: '👥 සිසුන් (Students)',
+        tabBtnAttendance: '📅 පැමිණීම (Attendance)',
+        tabBtnMarks: '📝 ලකුණු (Marks)',
+        tabBtnFees: '💳 ගාස්තු & ආදායම (Fees & Income)',
+        tabBtnHomework: '📚 ගෙදර වැඩ (Homework)',
+        tabBtnNotices: '📢 දැන්වීම් (Notices)',
+        tabBtnSettings: '⚙️ Settings',
+        addStudentBtn: '➕ නව ශිෂ්‍යයෙකු එක් කරන්න',
+        searchPlaceholder: 'නම, ශිෂ්‍ය අංකය හෝ ශ්‍රේණිය අනුව සොයන්න...',
+        attTitle: 'දෛනික පැමිණීම සටහන් කිරීම',
+        attSubtitle: 'දිනය තෝරා සිසුන්ගේ පැමිණීම සලකුණු කරන්න',
+        markAllPresent: 'සැම Present ✓',
+        marksFormTitle: 'නව විභාග ලකුණු ඇතුළත් කිරීම',
+        incomeMonthLabel: 'තෝරාගත් මාසයේ ආදායම',
+        incomePendingLabel: 'හිඟ ගාස්තු (Pending Fees)',
+        incomeAlltimeLabel: 'සමස්ත එකතු කළ ආදායම (Total)',
+        feesHeading: 'මාසික පන්ති ගාස්තු & ආදායම් ගණනය',
+        feesSubheading: 'ගෙවීම් සලකුණු කර Receipt Print කරන්න හෝ WhatsApp/SMS Reminder යවන්න',
+        hwFormTitle: '📚 නව ගෙදර වැඩ (Homework) සකස් කරන්න',
+        hwPreviewTitle: '👁️ Homework Card Preview',
+        hwPreviewSub: 'පහත card එක Image (PNG) ලෙස බාගත කර WhatsApp හරහා සිසුන්ට යැවිය හැකියි',
+        noticesFormTitle: 'නව පන්ති දැන්වීමක් පළ කරන්න',
+        publishNoticeBtn: '📢 දැන්වීම පළ කරන්න',
+        spAttLabel: 'පැමිණීම',
+        spExamsLabel: 'විභාග',
+        spFeeLabel: 'මේ මාසේ ගාස්තු',
+        spHwTitle: '📚 ගෙදර වැඩ (Homework — PDF & Image)',
+        spMarksTitle: '📝 විභාග ලකුණු (Exam Marks & Grades)',
+        spAttHistoryTitle: '📅 පැමිණීමේ වාර්තාව (Attendance History)',
+        spFeesHistoryTitle: '💳 පන්ති ගාස්තු ගෙවීම් (Fee Payment History)',
+        spNoticesTitle: '📢 පන්ති දැන්වීම් (Class Announcements)'
+      },
+      en: {
+        headerSub: 'Smart Tuition & Student Portal',
+        loginHeading: 'Welcome! Sign in to LuminaZ',
+        loginSubheading: 'Select your account role to continue',
+        tabAdmin: '👨‍🏫 Teacher / Admin',
+        tabStudent: '🎓 Student / Parent',
+        adminPinLabel: 'Admin PIN',
+        adminPinHint: 'Default PIN:',
+        adminLoginBtn: 'Sign in as Admin →',
+        studentIdLabel: 'Student ID',
+        studentPinLabel: 'Student PIN (4-Digit)',
+        studentLoginBtn: 'View Student Portal →',
+        studentDemoHint: 'Demo credentials:',
+        statStudents: 'Total Students',
+        statPresent: 'Today Present',
+        statIncome: 'Monthly Income',
+        statNotices: 'Notices',
+        tabBtnStudents: '👥 Students',
+        tabBtnAttendance: '📅 Attendance',
+        tabBtnMarks: '📝 Marks',
+        tabBtnFees: '💳 Fees & Income',
+        tabBtnHomework: '📚 Homework',
+        tabBtnNotices: '📢 Notices',
+        tabBtnSettings: '⚙️ Settings',
+        addStudentBtn: '➕ Add New Student',
+        searchPlaceholder: 'Search by name, Student ID, or Grade...',
+        attTitle: 'Daily Attendance Tracker',
+        attSubtitle: 'Choose a date and mark student attendance',
+        markAllPresent: 'All Present ✓',
+        marksFormTitle: 'Add Exam Marks',
+        incomeMonthLabel: 'Selected Month Income',
+        incomePendingLabel: 'Pending Fees',
+        incomeAlltimeLabel: 'Total Collected Income',
+        feesHeading: 'Monthly Class Fees & Income Counter',
+        feesSubheading: 'Toggle payments, print receipts, or send WhatsApp/SMS reminders',
+        hwFormTitle: '📚 Create Homework Sheet',
+        hwPreviewTitle: '👁️ Homework Card Preview',
+        hwPreviewSub: 'Download this card as an Image (PNG) or print/save as PDF to share with students',
+        noticesFormTitle: 'Post a Class Announcement',
+        publishNoticeBtn: '📢 Publish Notice',
+        spAttLabel: 'Attendance',
+        spExamsLabel: 'Exams',
+        spFeeLabel: 'This Month Fee',
+        spHwTitle: '📚 Homework (PDF & Image)',
+        spMarksTitle: '📝 Exam Marks & Grades',
+        spAttHistoryTitle: '📅 Attendance History',
+        spFeesHistoryTitle: '💳 Fee Payment History',
+        spNoticesTitle: '📢 Class Announcements'
+      }
+    };
+
+    function t(key) {
+      const lang = appState.lang || 'si';
+      return (I18N[lang] && I18N[lang][key]) || I18N.si[key] || key;
+    }
+
+    function toggleLanguage() {
+      appState.lang = appState.lang === 'en' ? 'si' : 'en';
+      document.documentElement.lang = appState.lang;
+      saveLocalState();
+      applyTranslations();
+      rerenderActiveViews();
+      showToast(appState.lang === 'en' ? 'Switched to English' : 'සිංහල භාෂාවට මාරු කෙරිණි', 'info');
+    }
+
+    function applyTranslations() {
+      document.getElementById('header-subtitle').textContent = t('headerSub');
+      document.getElementById('lang-toggle-btn').textContent = appState.lang === 'en' ? 'සිංහල' : 'English';
+      document.getElementById('login-heading').textContent = t('loginHeading');
+      document.getElementById('login-subheading').textContent = t('loginSubheading');
+      document.getElementById('tab-role-admin').textContent = t('tabAdmin');
+      document.getElementById('tab-role-student').textContent = t('tabStudent');
+      document.getElementById('admin-pin-label').textContent = t('adminPinLabel');
+      document.getElementById('admin-pin-hint').innerHTML = `${t('adminPinHint')} <span class="font-bold text-slate-600">${escapeHtml(appState.adminPin)}</span>`;
+      document.getElementById('admin-login-btn').textContent = t('adminLoginBtn');
+      document.getElementById('student-id-label').textContent = t('studentIdLabel');
+      document.getElementById('student-pin-label').textContent = t('studentPinLabel');
+      document.getElementById('student-login-btn').textContent = t('studentLoginBtn');
+      document.getElementById('student-demo-hint').innerHTML = `${t('studentDemoHint')} ID <span class="font-bold text-slate-600">LZ-101</span> | PIN <span class="font-bold text-slate-600">1111</span>`;
+      document.getElementById('stat-label-students').textContent = t('statStudents');
+      document.getElementById('stat-label-present').textContent = t('statPresent');
+      document.getElementById('stat-label-income').textContent = t('statIncome');
+      document.getElementById('stat-label-notices').textContent = t('statNotices');
+      document.getElementById('admintab-students').textContent = t('tabBtnStudents');
+      document.getElementById('admintab-attendance').textContent = t('tabBtnAttendance');
+      document.getElementById('admintab-marks').textContent = t('tabBtnMarks');
+      document.getElementById('admintab-fees').textContent = t('tabBtnFees');
+      document.getElementById('admintab-homework').textContent = t('tabBtnHomework');
+      document.getElementById('admintab-exams').textContent = '🗓️ Exam Schedule';
+      document.getElementById('admintab-notices').textContent = t('tabBtnNotices');
+      document.getElementById('admintab-settings').textContent = t('tabBtnSettings');
+      document.getElementById('student-search-input').placeholder = t('searchPlaceholder');
+      document.getElementById('add-student-btn').innerHTML = t('addStudentBtn');
+      document.getElementById('att-title').textContent = t('attTitle');
+      document.getElementById('att-subtitle').textContent = t('attSubtitle');
+      document.getElementById('mark-all-present-btn').textContent = t('markAllPresent');
+      document.getElementById('marks-form-title').textContent = t('marksFormTitle');
+      document.getElementById('income-selected-month-label').textContent = t('incomeMonthLabel');
+      document.getElementById('income-pending-label').textContent = t('incomePendingLabel');
+      document.getElementById('income-total-alltime-label').textContent = t('incomeAlltimeLabel');
+      document.getElementById('fees-heading').textContent = t('feesHeading');
+      document.getElementById('fees-subheading').textContent = t('feesSubheading');
+      document.getElementById('hw-form-title').textContent = t('hwFormTitle');
+      document.getElementById('hw-preview-title').textContent = t('hwPreviewTitle');
+      document.getElementById('hw-preview-sub').textContent = t('hwPreviewSub');
+      document.getElementById('notices-form-title').textContent = t('noticesFormTitle');
+      document.getElementById('publish-notice-btn').textContent = t('publishNoticeBtn');
+      document.getElementById('sp-att-label').textContent = t('spAttLabel');
+      document.getElementById('sp-exams-label').textContent = t('spExamsLabel');
+      document.getElementById('sp-fee-label').textContent = t('spFeeLabel');
+      document.getElementById('sp-hw-title').textContent = t('spHwTitle');
+      document.getElementById('sp-marks-title').textContent = t('spMarksTitle');
+      document.getElementById('sp-att-history-title').textContent = t('spAttHistoryTitle');
+      document.getElementById('sp-fees-history-title').textContent = t('spFeesHistoryTitle');
+      document.getElementById('sp-notices-title').textContent = t('spNoticesTitle');
+    }
+
+    // =========================================================================
+    // 3. STATE PERSISTENCE & SUPABASE REST SYNC
+    // =========================================================================
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function normalizeState(raw) {
+      const base = cloneDefaultState();
+      if (!raw || typeof raw !== 'object') return base;
+      return {
+        lang: raw.lang === 'en' ? 'en' : 'si',
+        adminPin: String(raw.adminPin || base.adminPin),
+        className: String(raw.className || base.className),
+        teacherName: String(raw.teacherName || base.teacherName),
+        nextDueDate: String(raw.nextDueDate || ''),
+        students: Array.isArray(raw.students) ? raw.students : base.students,
+        attendance: raw.attendance && typeof raw.attendance === 'object' ? raw.attendance : base.attendance,
+        marks: Array.isArray(raw.marks) ? raw.marks : base.marks,
+        fees: raw.fees && typeof raw.fees === 'object' ? raw.fees : base.fees,
+        homework: Array.isArray(raw.homework) ? raw.homework : base.homework,
+        exams: Array.isArray(raw.exams) ? raw.exams : base.exams,
+        notices: Array.isArray(raw.notices) ? raw.notices : base.notices,
+        updatedAt: raw.updatedAt || new Date().toISOString()
+      };
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) return cloneDefaultState();
+        return normalizeState(JSON.parse(raw));
+      } catch (e) {
+        return cloneDefaultState();
+      }
+    }
+
+    function saveLocalState() {
+      appState.updatedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function setSyncStatus(mode, label) {
+      const dot = document.getElementById('status-dot');
+      const text = document.getElementById('status-text');
+      dot.classList.remove('bg-amber-400', 'bg-emerald-400', 'bg-rose-400', 'pulse-dot');
+      if (mode === 'synced') {
+        dot.classList.add('bg-emerald-400');
+        text.textContent = label || 'Cloud Synced';
+      } else if (mode === 'syncing') {
+        dot.classList.add('bg-amber-400', 'pulse-dot');
+        text.textContent = label || 'Syncing...';
+      } else {
+        dot.classList.add('bg-rose-400');
+        text.textContent = label || 'Local Only';
+      }
+    }
+
+    function showDiagnostic(msg) {
+      document.getElementById('diagnostic-message').textContent = msg;
+      document.getElementById('diagnostic-banner').classList.remove('hidden');
+    }
+
+    function supabaseHeaders() {
+      return {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`
+      };
+    }
+
+    async function pullFromSupabase() {
+      const url = `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(STATE_ROW_ID)}&select=id,payload,updated_at`;
+      const res = await fetch(url, { headers: supabaseHeaders() });
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text() || res.statusText}`);
+      const rows = await res.json();
+      return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+    }
+
+    async function pushToSupabase(stateObj) {
+      const body = [{ id: STATE_ROW_ID, payload: stateObj, updated_at: new Date().toISOString() }];
+      const url = `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?on_conflict=id`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { ...supabaseHeaders(), 'Prefer': 'resolution=merge-duplicates,return=representation' },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text() || res.statusText}`);
+      return await res.json();
+    }
+
+    async function syncStateToCloud(silent = true) {
+      saveLocalState();
+      setSyncStatus('syncing', 'Saving...');
+      try {
+        await pushToSupabase(appState);
+        setSyncStatus('synced', 'Cloud Synced');
+        const syncTimeEl = document.getElementById('last-sync-time');
+        if (syncTimeEl) syncTimeEl.textContent = new Date().toLocaleTimeString();
+        if (!silent) showToast('Supabase Cloud වෙත සාර්ථකව Save විය!', 'success');
+      } catch (err) {
+        setSyncStatus('offline', 'Local Saved');
+        showDiagnostic(`${err.message} — Data is safely saved locally.`);
+        if (!silent) showToast('Cloud sync failed (Saved locally)', 'warning');
+      }
+    }
+
+    async function manualSync(showFeedback = false) {
+      setSyncStatus('syncing', 'Syncing...');
+      try {
+        const remoteRow = await pullFromSupabase();
+        const localTime = new Date(appState.updatedAt || 0).getTime();
+        const remoteTime = remoteRow && remoteRow.payload && remoteRow.payload.updatedAt
+          ? new Date(remoteRow.payload.updatedAt).getTime()
+          : (remoteRow && remoteRow.updated_at ? new Date(remoteRow.updated_at).getTime() : 0);
+
+        if (remoteRow && remoteRow.payload && remoteTime > localTime) {
+          appState = normalizeState(remoteRow.payload);
+          saveLocalState();
+          applyTranslations();
+          rerenderActiveViews();
+          if (showFeedback) showToast('Cloud වෙතින් නවතම දත්ත ලබා ගන්නා ලදී!', 'success');
+        } else {
+          await pushToSupabase(appState);
+          if (showFeedback) showToast('Cloud සමඟ සම්පූර්ණයෙන් Sync විය!', 'success');
+        }
+        setSyncStatus('synced', 'Cloud Synced');
+        const syncTimeEl = document.getElementById('last-sync-time');
+        if (syncTimeEl) syncTimeEl.textContent = new Date().toLocaleTimeString();
+      } catch (err) {
+        setSyncStatus('offline', 'Local Only');
+        showDiagnostic(`${err.message} — Working with local browser data.`);
+        if (showFeedback) showToast('Could not reach Supabase Cloud', 'warning');
+      }
+    }
+
+    async function forcePushToSupabase() {
+      await syncStateToCloud(false);
+    }
+
+    // =========================================================================
+    // 4. AUTHENTICATION & VIEW NAVIGATION
+    // =========================================================================
+    function switchLoginRole(role) {
+      const adminTab = document.getElementById('tab-role-admin');
+      const studentTab = document.getElementById('tab-role-student');
+      const adminForm = document.getElementById('admin-login-form');
+      const studentForm = document.getElementById('student-login-form');
+      if (role === 'admin') {
+        adminTab.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-indigo-600 shadow-sm';
+        studentTab.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+        adminForm.classList.remove('hidden');
+        studentForm.classList.add('hidden');
+      } else {
+        studentTab.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-emerald-600 shadow-sm';
+        adminTab.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+        studentForm.classList.remove('hidden');
+        adminForm.classList.add('hidden');
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (pin === String(appState.adminPin)) {
+        sessionRole = 'admin';
+        loggedInStudentId = null;
+        document.getElementById('admin-pin-input').value = '';
+        showAdminDashboard();
+        showToast('Admin Dashboard වෙත සාදරයෙන් පිළිගනිමු!', 'success');
+      } else {
+        showToast('වැරදි Admin PIN අංකයකි!', 'error');
+      }
+    }
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const sid = document.getElementById('student-id-input').value.trim().toUpperCase();
+      const pin = document.getElementById('student-pin-input').value.trim();
+      const student = appState.students.find(s => s.id.toUpperCase() === sid && String(s.pin) === pin);
+      if (student) {
+        sessionRole = 'student';
+        loggedInStudentId = student.id;
+        document.getElementById('student-id-input').value = '';
+        document.getElementById('student-pin-input').value = '';
+        showStudentPortal(student.id);
+        showToast(`ආයුබෝවන්, ${student.name}!`, 'success');
+      } else {
+        showToast('ශිෂ්‍ය අංකය හෝ PIN අංකය වැරදියි!', 'error');
+      }
+    }
+
+    function logout() {
+      sessionRole = null;
+      loggedInStudentId = null;
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('student-view').classList.add('hidden');
+      document.getElementById('logout-btn').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+    }
+
+    function showAdminDashboard() {
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('student-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+      document.getElementById('logout-btn').classList.remove('hidden');
+      if (!document.getElementById('attendance-date-picker').value) document.getElementById('attendance-date-picker').value = getTodayISO();
+      if (!document.getElementById('fees-month-picker').value) document.getElementById('fees-month-picker').value = getCurrentMonthISO();
+      if (!document.getElementById('hw-due-date').value) document.getElementById('hw-due-date').value = getTodayISO();
+      updateAdminStats();
+      switchAdminTab(currentAdminTab);
+    }
+
+    function switchAdminTab(tabName) {
+      currentAdminTab = tabName;
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+        btn.className = 'admin-nav-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
+      });
+      const activePanel = document.getElementById(`panel-${tabName}`);
+      const activeBtn = document.getElementById(`admintab-${tabName}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+      if (activeBtn) activeBtn.className = 'admin-nav-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition';
+      updateAdminStats();
+      if (tabName === 'students') renderStudentsList();
+      if (tabName === 'attendance') renderAttendanceList();
+      if (tabName === 'marks') { populateStudentSelect(); renderMarksHistory(); }
+      if (tabName === 'fees') renderFeesList();
+      if (tabName === 'homework') { syncHomeworkPreview(); renderHomeworkList(); }
+      if (tabName === 'exams') {
+        if (!document.getElementById('exam-date-input').value) document.getElementById('exam-date-input').value = getTodayISO();
+        renderExamsList();
+      }
+      if (tabName === 'notices') renderNoticesList();
+      if (tabName === 'settings') populateInstituteSettingsForm();
+    }
+
+    function rerenderActiveViews() {
+      if (sessionRole === 'admin') {
+        updateAdminStats();
+        switchAdminTab(currentAdminTab);
+      } else if (sessionRole === 'student' && loggedInStudentId) {
+        showStudentPortal(loggedInStudentId);
+      }
+    }
+
+    // =========================================================================
+    // 5. ADMIN STATS, STUDENTS, ATTENDANCE & MARKS
+    // =========================================================================
+    function calculateIncomeSummary(selectedMonth) {
+      const monthKey = selectedMonth || getCurrentMonthISO();
+      const monthFees = appState.fees[monthKey] || {};
+      let selectedMonthIncome = 0, paidCount = 0, unpaidAmount = 0, unpaidCount = 0;
+      appState.students.forEach(st => {
+        const feeEntry = monthFees[st.id];
+        const expectedAmt = Number(feeEntry && feeEntry.amount ? feeEntry.amount : (st.monthlyFee || 2500));
+        if (feeEntry && feeEntry.paid) {
+          selectedMonthIncome += expectedAmt;
+          paidCount += 1;
+        } else {
+          unpaidAmount += expectedAmt;
+          unpaidCount += 1;
+        }
+      });
+      let totalAllTimeIncome = 0;
+      Object.keys(appState.fees || {}).forEach(m => {
+        const mMap = appState.fees[m] || {};
+        Object.keys(mMap).forEach(sid => {
+          if (mMap[sid] && mMap[sid].paid) totalAllTimeIncome += Number(mMap[sid].amount || 0);
+        });
+      });
+      return { monthKey, selectedMonthIncome, paidCount, totalStudents: appState.students.length, unpaidAmount, unpaidCount, totalAllTimeIncome };
+    }
+
+    function formatLKR(amount) {
+      return `LKR ${Number(amount || 0).toLocaleString('en-US')}`;
+    }
+
+    function updateAdminStats() {
+      const currentMonth = document.getElementById('fees-month-picker')?.value || getCurrentMonthISO();
+      const incomeStats = calculateIncomeSummary(currentMonth);
+      const todayAtt = appState.attendance[getTodayISO()] || {};
+      const presentCount = Object.values(todayAtt).filter(v => v === 'present').length;
+      document.getElementById('stat-total-students').textContent = appState.students.length;
+      document.getElementById('stat-today-present').textContent = presentCount;
+      document.getElementById('stat-month-income').textContent = formatLKR(incomeStats.selectedMonthIncome);
+      document.getElementById('stat-notices-count').textContent = appState.notices.length;
+      const selValEl = document.getElementById('income-selected-month-val');
+      if (selValEl) {
+        selValEl.textContent = formatLKR(incomeStats.selectedMonthIncome);
+        document.getElementById('income-paid-count-text').textContent = `${incomeStats.paidCount} / ${incomeStats.totalStudents} Paid (${incomeStats.monthKey})`;
+        document.getElementById('income-pending-val').textContent = formatLKR(incomeStats.unpaidAmount);
+        document.getElementById('income-unpaid-count-text').textContent = `${incomeStats.unpaidCount} Unpaid`;
+        document.getElementById('income-total-alltime-val').textContent = formatLKR(incomeStats.totalAllTimeIncome);
+      }
+    }
+
+    function openStudentModal(studentId = null) {
+      const modal = document.getElementById('student-modal');
+      const title = document.getElementById('student-modal-title');
+      document.getElementById('edit-student-original-id').value = '';
+      if (studentId) {
+        const st = appState.students.find(s => s.id === studentId);
+        if (!st) return;
+        title.textContent = 'ශිෂ්‍ය තොරතුරු යාවත්කාලීන කරන්න';
+        document.getElementById('edit-student-original-id').value = st.id;
+        document.getElementById('form-student-id').value = st.id;
+        document.getElementById('form-student-pin').value = st.pin;
+        document.getElementById('form-student-name').value = st.name;
+        document.getElementById('form-student-grade').value = st.grade;
+        document.getElementById('form-parent-name').value = st.parentName;
+        document.getElementById('form-parent-phone').value = st.parentPhone || '';
+        document.getElementById('form-monthly-fee').value = st.monthlyFee || 2500;
+      } else {
+        title.textContent = 'නව ශිෂ්‍යයෙකු එක් කරන්න';
+        ['form-student-id', 'form-student-pin', 'form-student-name', 'form-parent-name', 'form-parent-phone'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
+        document.getElementById('form-student-grade').value = 'Grade 11 (O/L)';
+        document.getElementById('form-monthly-fee').value = '2500';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeStudentModal() {
+      document.getElementById('student-modal').classList.add('hidden');
+    }
+
+    async function handleSaveStudent(e) {
+      e.preventDefault();
+      const origId = document.getElementById('edit-student-original-id').value;
+      const newId = document.getElementById('form-student-id').value.trim().toUpperCase();
+      const pin = document.getElementById('form-student-pin').value.trim();
+      const name = document.getElementById('form-student-name').value.trim();
+      const grade = document.getElementById('form-student-grade').value;
+      const parentName = document.getElementById('form-parent-name').value.trim();
+      const parentPhone = document.getElementById('form-parent-phone').value.trim();
+      const monthlyFee = Number(document.getElementById('form-monthly-fee').value || 2500);
+      if (appState.students.find(s => s.id.toUpperCase() === newId && s.id !== origId)) {
+        showToast('මෙම ශිෂ්‍ය අංකය දැනටමත් පවතී!', 'error');
+        return;
+      }
+      const studentRecord = { id: newId, pin, name, grade, parentName, parentPhone, monthlyFee };
+      if (origId) {
+        const idx = appState.students.findIndex(s => s.id === origId);
+        if (idx !== -1) appState.students[idx] = studentRecord;
+      } else {
+        appState.students.push(studentRecord);
+      }
+      closeStudentModal();
+      renderStudentsList();
+      updateAdminStats();
+      await syncStateToCloud(false);
+    }
+
+    async function deleteStudent(studentId) {
+      if (!await askConfirm('මෙම ශිෂ්‍යයාගේ වාර්තා ඉවත් කිරීමට අවශ්‍යද?')) return;
+      appState.students = appState.students.filter(s => s.id !== studentId);
+      renderStudentsList();
+      updateAdminStats();
+      await syncStateToCloud(false);
+    }
+
+    function renderStudentsList() {
+      const container = document.getElementById('students-list-container');
+      const query = (document.getElementById('student-search-input')?.value || '').trim().toLowerCase();
+      const filtered = appState.students.filter(st =>
+        st.name.toLowerCase().includes(query) ||
+        st.id.toLowerCase().includes(query) ||
+        st.grade.toLowerCase().includes(query)
+      );
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-6 text-center text-xs text-slate-500">No students found.</div>`;
+        return;
+      }
+      container.innerHTML = filtered.map(st => `
+        <div class="glass-card rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">${escapeHtml(st.id)}</span>
+              <span class="text-xs font-bold text-slate-500">${escapeHtml(st.grade)}</span>
+            </div>
+            <h4 class="font-extrabold text-sm text-slate-900 mt-2">${escapeHtml(st.name)}</h4>
+            <p class="text-xs text-slate-600 mt-1">👨‍👩‍👧 ${escapeHtml(st.parentName)} • 📞 ${escapeHtml(st.parentPhone || '-')}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">PIN: <span class="font-bold text-slate-600">${escapeHtml(st.pin)}</span> • Fee: <span class="font-bold text-emerald-700">${formatLKR(st.monthlyFee)}</span></p>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <button type="button" onclick="openStudentModal('${escapeHtml(st.id)}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Edit</button>
+            <button type="button" onclick="deleteStudent('${escapeHtml(st.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAttendanceList() {
+      const dateVal = document.getElementById('attendance-date-picker').value || getTodayISO();
+      const container = document.getElementById('attendance-list-container');
+      const dayMap = appState.attendance[dateVal] || {};
+      if (appState.students.length === 0) {
+        container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-500">Add students first.</div>`;
+        return;
+      }
+      container.innerHTML = appState.students.map(st => {
+        const status = dayMap[st.id] || 'none';
+        return `
+          <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(st.name)}</p>
+              <p class="text-[11px] text-slate-500">${escapeHtml(st.id)} • ${escapeHtml(st.grade)}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="setAttendance('${escapeHtml(st.id)}', 'present')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${status === 'present' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Present ✓</button>
+              <button type="button" onclick="setAttendance('${escapeHtml(st.id)}', 'absent')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${status === 'absent' ? 'bg-rose-600 text-white shadow-sm' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">Absent ✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function setAttendance(studentId, status) {
+      const dateVal = document.getElementById('attendance-date-picker').value || getTodayISO();
+      if (!appState.attendance[dateVal]) appState.attendance[dateVal] = {};
+      appState.attendance[dateVal][studentId] = status;
+      renderAttendanceList();
+      updateAdminStats();
+      await syncStateToCloud(true);
+    }
+
+    async function markAllPresent() {
+      const dateVal = document.getElementById('attendance-date-picker').value || getTodayISO();
+      if (!appState.attendance[dateVal]) appState.attendance[dateVal] = {};
+      appState.students.forEach(st => {
+        appState.attendance[dateVal][st.id] = 'present';
+      });
+      renderAttendanceList();
+      updateAdminStats();
+      await syncStateToCloud(false);
+    }
+
+    function populateStudentSelect() {
+      const select = document.getElementById('mark-student-select');
+      if (select) {
+        select.innerHTML = appState.students.map(st =>
+          `<option value="${escapeHtml(st.id)}">${escapeHtml(st.id)} — ${escapeHtml(st.name)}</option>`
+        ).join('');
+      }
+    }
+
+    function computeGrade(score) {
+      const n = Number(score);
+      if (n >= 75) return { grade: 'A', cls: 'bg-emerald-100 text-emerald-800' };
+      if (n >= 65) return { grade: 'B', cls: 'bg-indigo-100 text-indigo-800' };
+      if (n >= 50) return { grade: 'C', cls: 'bg-amber-100 text-amber-800' };
+      if (n >= 35) return { grade: 'S', cls: 'bg-orange-100 text-orange-800' };
+      return { grade: 'W', cls: 'bg-rose-100 text-rose-800' };
+    }
+
+    async function handleAddMark(e) {
+      e.preventDefault();
+      appState.marks.unshift({
+        id: `mk-${Date.now()}`,
+        studentId: document.getElementById('mark-student-select').value,
+        examName: document.getElementById('mark-exam-name').value.trim(),
+        subject: document.getElementById('mark-subject').value.trim(),
+        score: Number(document.getElementById('mark-score').value),
+        date: getTodayISO()
+      });
+      ['mark-exam-name', 'mark-subject', 'mark-score'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      renderMarksHistory();
+      await syncStateToCloud(false);
+    }
+
+    async function deleteMark(markId) {
+      appState.marks = appState.marks.filter(m => m.id !== markId);
+      renderMarksHistory();
+      await syncStateToCloud(true);
+    }
+
+    function renderMarksHistory() {
+      const container = document.getElementById('marks-history-container');
+      if (appState.marks.length === 0) {
+        container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-500">No exam marks recorded yet.</div>`;
+        return;
+      }
+      container.innerHTML = appState.marks.map(m => {
+        const st = appState.students.find(s => s.id === m.studentId);
+        const g = computeGrade(m.score);
+        return `
+          <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(st ? st.name : m.studentId)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(m.studentId)})</span></p>
+              <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(m.examName)} • <span class="font-bold text-indigo-700">${escapeHtml(m.subject)}</span> • <span class="text-slate-400">${escapeHtml(m.date)}</span></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold ${g.cls}">${m.score}% (${g.grade})</span>
+              <button type="button" onclick="deleteMark('${escapeHtml(m.id)}')" class="px-2.5 py-1 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold hover:bg-rose-100">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. FEES, RECEIPTS, REMINDERS, HOMEWORK, EXAMS, NOTICES & SETTINGS
+    // =========================================================================
+    function formatInternationalPhone(rawPhone) {
+      if (!rawPhone) return '';
+      let cleaned = String(rawPhone).replace(/[^\d]/g, '');
+      if (cleaned.startsWith('0') && cleaned.length === 10) cleaned = '94' + cleaned.slice(1);
+      else if (cleaned.length === 9 && !cleaned.startsWith('94')) cleaned = '94' + cleaned;
+      return cleaned;
+    }
+
+    function buildReminderMessage(student, monthKey, amount) {
+      return `LuminaZ Tuition Reminder: Dear ${student.parentName}, monthly tuition fee for ${student.name} (${student.id}) for ${monthKey} is ${formatLKR(amount)}. Please settle at your earliest convenience. Thank you.`;
+    }
+
+    function getWhatsAppReminderUrl(student, monthKey, amount) {
+      const intlPhone = formatInternationalPhone(student.parentPhone);
+      const msg = encodeURIComponent(buildReminderMessage(student, monthKey, amount));
+      return intlPhone ? `https://wa.me/${intlPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+    }
+
+    function getSmsReminderUrl(student, monthKey, amount) {
+      const rawPhone = String(student.parentPhone || '').replace(/[^\d+]/g, '');
+      const msg = encodeURIComponent(buildReminderMessage(student, monthKey, amount));
+      return rawPhone ? `sms:${rawPhone}?body=${msg}` : `sms:?body=${msg}`;
+    }
+
+    function buildWhatsAppReceiptMessage(student, monthKey, feeEntry) {
+      const amount = Number(feeEntry && feeEntry.amount ? feeEntry.amount : (student.monthlyFee || 2500));
+      const receiptNo = feeEntry && feeEntry.receiptNo ? feeEntry.receiptNo : `RCP-${monthKey.replace('-', '')}`;
+      const paidDate = feeEntry && feeEntry.paidAt ? feeEntry.paidAt : getTodayISO();
+      const statusText = feeEntry && feeEntry.paid ? 'PAID (ගෙවන ලදී)' : 'PENDING (ගෙවීමට ඇත)';
+      const nextDueLine = appState.nextDueDate ? `*Next Due Date:* ${appState.nextDueDate}` : null;
+      return [
+        `*${appState.className || 'LuminaZ Tuition Portal'} — Payment Receipt*`,
+        `*Teacher / Staff:* ${appState.teacherName || 'LuminaZ Faculty'}`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `*Receipt No:* ${receiptNo}`,
+        `*Date:* ${paidDate}`,
+        `*Student:* ${student.name} (${student.id})`,
+        `*Grade:* ${student.grade}`,
+        `*Month:* ${monthKey}`,
+        `*Amount:* ${formatLKR(amount)}`,
+        `*Status:* ${statusText}`,
+        nextDueLine,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `Thank you for your payment! / ගෙවීම සිදු කළාට බොහොම ස්තූතියි!`
+      ].filter(Boolean).join('\n');
+    }
+
+    function getWhatsAppReceiptUrl(student, monthKey, feeEntry) {
+      const intlPhone = formatInternationalPhone(student.parentPhone);
+      const msg = encodeURIComponent(buildWhatsAppReceiptMessage(student, monthKey, feeEntry));
+      return intlPhone ? `https://wa.me/${intlPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+    }
+
+    function sendWhatsAppReceipt(studentId, monthKey) {
+      const st = appState.students.find(s => s.id === studentId);
+      if (!st) return;
+      const entry = (appState.fees[monthKey] && appState.fees[monthKey][studentId]) || {
+        paid: true,
+        amount: st.monthlyFee || 2500,
+        paidAt: getTodayISO(),
+        receiptNo: `RCP-${monthKey.replace('-', '')}-1000`
+      };
+      window.open(getWhatsAppReceiptUrl(st, monthKey, entry), '_blank', 'noopener,noreferrer');
+    }
+
+    function renderFeesList() {
+      const monthKey = document.getElementById('fees-month-picker').value || getCurrentMonthISO();
+      const container = document.getElementById('fees-list-container');
+      const monthFees = appState.fees[monthKey] || {};
+      updateAdminStats();
+      if (appState.students.length === 0) {
+        container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-500">No students found.</div>`;
+        return;
+      }
+      container.innerHTML = appState.students.map(st => {
+        const entry = monthFees[st.id] || { paid: false, amount: st.monthlyFee || 2500, paidAt: null, receiptNo: null };
+        const amount = Number(entry.amount || st.monthlyFee || 2500);
+        return `
+          <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <p class="text-sm font-extrabold text-slate-900">${escapeHtml(st.name)}</p>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${escapeHtml(st.id)}</span>
+                <span class="text-xs font-extrabold text-indigo-700">${formatLKR(amount)}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">
+                ${entry.paid
+                  ? `<span class="text-emerald-700 font-bold">✓ Paid (${escapeHtml(entry.paidAt || monthKey)})</span> • Receipt: <span class="font-mono font-bold">${escapeHtml(entry.receiptNo || '-')}</span>`
+                  : `<span class="text-amber-700 font-bold">⏳ Pending / Unpaid</span> • Parent: ${escapeHtml(st.parentName)} (${escapeHtml(st.parentPhone || '-')})`
+                }
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" onclick="toggleFeePaid('${escapeHtml(st.id)}', '${escapeHtml(monthKey)}', ${amount})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${entry.paid ? 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100' : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm'}">${entry.paid ? 'Mark Unpaid' : 'Mark Paid ✓'}</button>
+              <button type="button" onclick="printFeeReceipt('${escapeHtml(st.id)}', '${escapeHtml(monthKey)}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">🖨️ Receipt PDF</button>
+              ${entry.paid ? `<button type="button" onclick="sendWhatsAppReceipt('${escapeHtml(st.id)}', '${escapeHtml(monthKey)}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">📲 WA Receipt</button>` : ''}
+              <a href="${getWhatsAppReminderUrl(st, monthKey, amount)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">WhatsApp</a>
+              <a href="${getSmsReminderUrl(st, monthKey, amount)}" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold transition">SMS</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function toggleFeePaid(studentId, monthKey, amount) {
+      if (!appState.fees[monthKey]) appState.fees[monthKey] = {};
+      const current = appState.fees[monthKey][studentId] || { paid: false, amount, paidAt: null, receiptNo: null };
+      if (!current.paid) {
+        appState.fees[monthKey][studentId] = {
+          paid: true,
+          amount: Number(current.amount || amount || 2500),
+          paidAt: getTodayISO(),
+          receiptNo: `RCP-${monthKey.replace('-', '')}-${Math.floor(1000 + Math.random() * 9000)}`
+        };
+      } else {
+        appState.fees[monthKey][studentId] = {
+          paid: false,
+          amount: Number(current.amount || amount || 2500),
+          paidAt: null,
+          receiptNo: null
+        };
+      }
+      renderFeesList();
+      await syncStateToCloud(false);
+    }
+
+    function printFeeReceipt(studentId, monthKey) {
+      const st = appState.students.find(s => s.id === studentId);
+      if (!st) return;
+      const entry = (appState.fees[monthKey] && appState.fees[monthKey][studentId]) || {
+        paid: false,
+        amount: st.monthlyFee || 2500,
+        paidAt: '-',
+        receiptNo: `DRAFT-${studentId}`
+      };
+      document.getElementById('print-area').innerHTML = `
+        <div style="max-width: 600px; margin: 0 auto; border: 2px solid #0f172a; border-radius: 16px; padding: 28px; font-family: Inter, 'Noto Sans Sinhala', sans-serif;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px dashed #cbd5e1; padding-bottom:16px;">
+            <div>
+              <h2 style="margin:0; font-size:22px; font-weight:800; color:#0f172a;">${escapeHtml(appState.className || 'LuminaZ Tuition Portal')}</h2>
+              <p style="margin:4px 0 0; font-size:12px; color:#64748b;">Official Tuition Fee Payment Receipt</p>
+            </div>
+            <div style="text-align:right;">
+              <span style="display:inline-block; padding:4px 10px; border-radius:8px; background:#eef2ff; color:#4338ca; font-size:12px; font-weight:700;">${escapeHtml(entry.receiptNo || 'RECEIPT')}</span>
+              <p style="margin:6px 0 0; font-size:12px; color:#475569;">Date: ${escapeHtml(entry.paidAt || getTodayISO())}</p>
+            </div>
+          </div>
+          <div style="margin-top:20px; font-size:14px; line-height:1.8; color:#1e293b;">
+            <p><strong>Student Name:</strong> ${escapeHtml(st.name)}</p>
+            <p><strong>Student ID:</strong> ${escapeHtml(st.id)} &nbsp;|&nbsp; <strong>Grade:</strong> ${escapeHtml(st.grade)}</p>
+            <p><strong>Guardian:</strong> ${escapeHtml(st.parentName)} (${escapeHtml(st.parentPhone || '-')})</p>
+            <p><strong>Billing Month:</strong> ${escapeHtml(monthKey)}</p>
+            <p><strong>Status:</strong> <strong style="color:${entry.paid ? '#059669' : '#d97706'};">${entry.paid ? 'PAID' : 'PENDING'}</strong></p>
+          </div>
+          <div style="margin-top:20px; background:#f8fafc; border-radius:12px; padding:16px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:14px; font-weight:700; color:#334155;">Total Amount</span>
+            <span style="font-size:22px; font-weight:800; color:#0f172a;">${escapeHtml(formatLKR(entry.amount || st.monthlyFee || 2500))}</span>
+          </div>
+        </div>
+      `;
+      window.print();
+    }
+
+    function printIncomeReport() {
+      const monthKey = document.getElementById('fees-month-picker')?.value || getCurrentMonthISO();
+      const summary = calculateIncomeSummary(monthKey);
+      const monthFees = appState.fees[monthKey] || {};
+      const rowsHtml = appState.students.map((st, idx) => {
+        const entry = monthFees[st.id] || { paid: false, amount: st.monthlyFee || 2500 };
+        return `<tr><td style="padding:8px; border-bottom:1px solid #e2e8f0;">${idx + 1}</td><td style="padding:8px; border-bottom:1px solid #e2e8f0; font-weight:700;">${escapeHtml(st.id)}</td><td style="padding:8px; border-bottom:1px solid #e2e8f0;">${escapeHtml(st.name)}</td><td style="padding:8px; border-bottom:1px solid #e2e8f0;">${escapeHtml(formatLKR(entry.amount || st.monthlyFee || 2500))}</td><td style="padding:8px; border-bottom:1px solid #e2e8f0; font-weight:700; color:${entry.paid ? '#059669' : '#d97706'};">${entry.paid ? 'PAID' : 'UNPAID'}</td></tr>`;
+      }).join('');
+      document.getElementById('print-area').innerHTML = `
+        <div style="max-width: 720px; margin: 0 auto; font-family: Inter, 'Noto Sans Sinhala', sans-serif; color:#0f172a;">
+          <h2 style="margin:0; font-size:22px; font-weight:800;">LuminaZ — Monthly Income Report (${escapeHtml(monthKey)})</h2>
+          <p style="margin:4px 0 16px; font-size:12px; color:#64748b;">Generated on ${escapeHtml(getTodayISO())}</p>
+          <div style="display:flex; gap:12px; margin-bottom:20px;">
+            <div style="flex:1; padding:12px; border:1px solid #cbd5e1; border-radius:10px;"><div style="font-size:11px; color:#64748b;">Month Income</div><div style="font-size:18px; font-weight:800; color:#059669;">${escapeHtml(formatLKR(summary.selectedMonthIncome))}</div></div>
+            <div style="flex:1; padding:12px; border:1px solid #cbd5e1; border-radius:10px;"><div style="font-size:11px; color:#64748b;">Pending Fees</div><div style="font-size:18px; font-weight:800; color:#d97706;">${escapeHtml(formatLKR(summary.unpaidAmount))}</div></div>
+            <div style="flex:1; padding:12px; border:1px solid #cbd5e1; border-radius:10px;"><div style="font-size:11px; color:#64748b;">All-Time Collected</div><div style="font-size:18px; font-weight:800; color:#4338ca;">${escapeHtml(formatLKR(summary.totalAllTimeIncome))}</div></div>
+          </div>
+          <table style="width:100%; border-collapse:collapse; font-size:12px;"><thead><tr style="background:#f1f5f9; text-align:left;"><th style="padding:8px;">#</th><th style="padding:8px;">ID</th><th style="padding:8px;">Student</th><th style="padding:8px;">Fee</th><th style="padding:8px;">Status</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+        </div>
+      `;
+      window.print();
+    }
+
+    function syncHomeworkPreview() {
+      const pTitle = document.getElementById('preview-hw-title');
+      if (!pTitle) return;
+      pTitle.textContent = document.getElementById('hw-title')?.value.trim() || 'Homework Worksheet';
+      document.getElementById('preview-hw-subject').textContent = document.getElementById('hw-subject')?.value.trim() || 'Subject';
+      document.getElementById('preview-hw-grade').textContent = document.getElementById('hw-grade')?.value || 'Grade 11 (O/L)';
+      document.getElementById('preview-hw-questions').textContent = document.getElementById('hw-questions')?.value || 'Enter homework questions & instructions...';
+      document.getElementById('preview-hw-due').textContent = `Due: ${document.getElementById('hw-due-date')?.value || getTodayISO()}`;
+    }
+
+    ['hw-title', 'hw-subject', 'hw-grade', 'hw-due-date', 'hw-questions'].forEach(id => {
+      document.addEventListener('input', e => { if (e.target && e.target.id === id) syncHomeworkPreview(); });
+      document.addEventListener('change', e => { if (e.target && e.target.id === id) syncHomeworkPreview(); });
+    });
+
+    async function handleCreateHomework(e) {
+      e.preventDefault();
+      appState.homework.unshift({
+        id: `hw-${Date.now()}`,
+        title: document.getElementById('hw-title').value.trim(),
+        subject: document.getElementById('hw-subject').value.trim(),
+        grade: document.getElementById('hw-grade').value,
+        dueDate: document.getElementById('hw-due-date').value || getTodayISO(),
+        questions: document.getElementById('hw-questions').value.trim()
+      });
+      ['hw-title', 'hw-subject', 'hw-questions'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      syncHomeworkPreview();
+      renderHomeworkList();
+      await syncStateToCloud(false);
+    }
+
+    async function deleteHomework(hwId) {
+      appState.homework = appState.homework.filter(h => h.id !== hwId);
+      renderHomeworkList();
+      await syncStateToCloud(true);
+    }
+
+    function printHomeworkData(hw) {
+      document.getElementById('print-area').innerHTML = `
+        <div style="max-width: 720px; margin: 0 auto; border: 2px solid #4338ca; border-radius: 16px; padding: 28px; font-family: Inter, 'Noto Sans Sinhala', sans-serif; color:#0f172a;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #e2e8f0; padding-bottom:14px;">
+            <div><div style="font-size:11px; font-weight:800; color:#4338ca; text-transform:uppercase;">LuminaZ Homework Sheet</div><h2 style="margin:4px 0 0; font-size:20px; font-weight:800;">${escapeHtml(hw.title)}</h2></div>
+            <div style="text-align:right; font-size:12px;"><div><strong>Subject:</strong> ${escapeHtml(hw.subject)}</div><div><strong>Grade:</strong> ${escapeHtml(hw.grade)}</div><div><strong>Due Date:</strong> ${escapeHtml(hw.dueDate)}</div></div>
+          </div>
+          <div style="margin-top:20px; white-space:pre-wrap; font-size:14px; line-height:1.75; color:#1e293b;">${escapeHtml(hw.questions)}</div>
+        </div>
+      `;
+      window.print();
+    }
+
+    function printHomeworkFromForm() {
+      syncHomeworkPreview();
+      printHomeworkData({
+        title: document.getElementById('hw-title').value.trim() || 'Homework Sheet',
+        subject: document.getElementById('hw-subject').value.trim() || 'Subject',
+        grade: document.getElementById('hw-grade').value || 'Grade 11 (O/L)',
+        dueDate: document.getElementById('hw-due-date').value || getTodayISO(),
+        questions: document.getElementById('hw-questions').value.trim() || ''
+      });
+    }
+
+    function renderHomeworkImageToCanvas(hw) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 900;
+      const wrappedLines = [];
+      String(hw.questions || '').split('\n').forEach(line => {
+        if (line.length <= 68) wrappedLines.push(line);
+        else for (let i = 0; i < line.length; i += 68) wrappedLines.push(line.slice(i, i + 68));
+      });
+      const bodyHeight = Math.max(220, wrappedLines.length * 34 + 60);
+      canvas.height = 170 + bodyHeight + 70;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, canvas.width, 120);
+      ctx.fillStyle = '#818cf8'; ctx.font = 'bold 14px Inter, sans-serif'; ctx.fillText('LUMINAZ HOMEWORK CARD', 40, 42);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 26px Inter, sans-serif'; ctx.fillText(String(hw.title || 'Homework').slice(0, 48), 40, 82);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '600 14px Inter, sans-serif'; ctx.fillText(`${hw.subject} • ${hw.grade}`, 560, 62); ctx.fillText(`Due: ${hw.dueDate}`, 560, 86);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(36, 145, canvas.width - 72, bodyHeight);
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.strokeRect(36, 145, canvas.width - 72, bodyHeight);
+      ctx.fillStyle = '#1e293b'; ctx.font = '18px Inter, sans-serif';
+      let yPos = 190;
+      wrappedLines.forEach(l => { ctx.fillText(l, 60, yPos); yPos += 34; });
+      ctx.fillStyle = '#64748b'; ctx.font = '600 13px Inter, sans-serif'; ctx.fillText('LuminaZ Smart Tuition Portal', 40, canvas.height - 28);
+      return canvas;
+    }
+
+    function downloadHomeworkImageData(hw) {
+      const link = document.createElement('a');
+      const safeName = (hw.title || 'homework').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      link.download = `luminaz-${safeName}.png`;
+      link.href = renderHomeworkImageToCanvas(hw).toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Homework Image (PNG) downloaded!', 'success');
+    }
+
+    function downloadHomeworkImageFromForm() {
+      syncHomeworkPreview();
+      downloadHomeworkImageData({
+        title: document.getElementById('hw-title').value.trim() || 'Homework Sheet',
+        subject: document.getElementById('hw-subject').value.trim() || 'Subject',
+        grade: document.getElementById('hw-grade').value || 'Grade 11 (O/L)',
+        dueDate: document.getElementById('hw-due-date').value || getTodayISO(),
+        questions: document.getElementById('hw-questions').value.trim() || ''
+      });
+    }
+
+    function renderHomeworkList() {
+      const container = document.getElementById('homework-list-container');
+      if (appState.homework.length === 0) {
+        container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-500">No homework sheets created yet.</div>`;
+        return;
+      }
+      container.innerHTML = appState.homework.map(hw => `
+        <div class="glass-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${escapeHtml(hw.grade)} • ${escapeHtml(hw.subject)}</span>
+              <h4 class="font-extrabold text-sm text-slate-900 mt-1">${escapeHtml(hw.title)}</h4>
+              <p class="text-[11px] text-slate-400">Due: ${escapeHtml(hw.dueDate)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" onclick='downloadHomeworkImageData(${JSON.stringify(hw)})' class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold">🖼️ PNG</button>
+              <button type="button" onclick='printHomeworkData(${JSON.stringify(hw)})' class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">📄 PDF</button>
+              <button type="button" onclick="deleteHomework('${escapeHtml(hw.id)}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">✕</button>
+            </div>
+          </div>
+          <pre class="whitespace-pre-wrap font-sans text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">${escapeHtml(hw.questions)}</pre>
+        </div>
+      `).join('');
+    }
+
+    async function handleAddNotice(e) {
+      e.preventDefault();
+      appState.notices.unshift({
+        id: `nt-${Date.now()}`,
+        title: document.getElementById('notice-title').value.trim(),
+        body: document.getElementById('notice-body').value.trim(),
+        date: getTodayISO()
+      });
+      document.getElementById('notice-title').value = '';
+      document.getElementById('notice-body').value = '';
+      renderNoticesList();
+      updateAdminStats();
+      await syncStateToCloud(false);
+    }
+
+    async function deleteNotice(noticeId) {
+      appState.notices = appState.notices.filter(n => n.id !== noticeId);
+      renderNoticesList();
+      updateAdminStats();
+      await syncStateToCloud(true);
+    }
+
+    function renderNoticesList() {
+      const container = document.getElementById('notices-list-container');
+      if (appState.notices.length === 0) {
+        container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-500">No announcements posted.</div>`;
+        return;
+      }
+      container.innerHTML = appState.notices.map(n => `
+        <div class="glass-card rounded-2xl p-4 flex items-start justify-between gap-3">
+          <div>
+            <p class="text-sm font-extrabold text-slate-900">${escapeHtml(n.title)}</p>
+            <p class="text-xs text-slate-600 mt-1 whitespace-pre-line">${escapeHtml(n.body)}</p>
+            <p class="text-[11px] text-slate-400 mt-1.5">${escapeHtml(n.date)}</p>
+          </div>
+          <button type="button" onclick="deleteNotice('${escapeHtml(n.id)}')" class="px-2.5 py-1 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold hover:bg-rose-100">✕</button>
+        </div>
+      `).join('');
+    }
+
+    async function handleChangeAdminPin(e) {
+      e.preventDefault();
+      const newPin = document.getElementById('new-admin-pin').value.trim();
+      if (newPin.length < 4) {
+        showToast('PIN must be at least 4 digits', 'warning');
+        return;
+      }
+      appState.adminPin = newPin;
+      document.getElementById('new-admin-pin').value = '';
+      applyTranslations();
+      await syncStateToCloud(false);
+    }
+
+    function populateInstituteSettingsForm() {
+      if (document.getElementById('setting-class-name')) {
+        document.getElementById('setting-class-name').value = appState.className || 'LuminaZ Tuition Institute';
+        document.getElementById('setting-teacher-name').value = appState.teacherName || 'LuminaZ Faculty';
+        document.getElementById('setting-next-due-date').value = appState.nextDueDate || '';
+      }
+    }
+
+    async function handleSaveInstituteSettings(e) {
+      e.preventDefault();
+      appState.className = document.getElementById('setting-class-name').value.trim() || 'LuminaZ Tuition Institute';
+      appState.teacherName = document.getElementById('setting-teacher-name').value.trim() || 'LuminaZ Faculty';
+      appState.nextDueDate = document.getElementById('setting-next-due-date').value || '';
+      await syncStateToCloud(false);
+    }
+
+    async function handleAddExam(e) {
+      e.preventDefault();
+      appState.exams.push({
+        id: `ex-${Date.now()}`,
+        title: document.getElementById('exam-title-input').value.trim(),
+        grade: document.getElementById('exam-grade-select').value,
+        subject: document.getElementById('exam-subject-input').value.trim(),
+        examDate: document.getElementById('exam-date-input').value,
+        startTime: document.getElementById('exam-start-input').value,
+        endTime: document.getElementById('exam-end-input').value,
+        venue: document.getElementById('exam-venue-input').value.trim() || 'Main Hall'
+      });
+      appState.exams.sort((a, b) => String(a.examDate).localeCompare(String(b.examDate)) || String(a.startTime).localeCompare(String(b.startTime)));
+      document.getElementById('exam-subject-input').value = '';
+      document.getElementById('exam-venue-input').value = '';
+      renderExamsList();
+      await syncStateToCloud(false);
+    }
+
+    async function deleteExam(examId) {
+      appState.exams = appState.exams.filter(ex => ex.id !== examId);
+      renderExamsList();
+      await syncStateToCloud(true);
+    }
+
+    function getFilteredExams(gradeFilter = null) {
+      const sel = gradeFilter || document.getElementById('exam-filter-grade')?.value || 'ALL';
+      const list = Array.isArray(appState.exams) ? appState.exams : [];
+      return (!sel || sel === 'ALL') ? list : list.filter(ex => ex.grade === 'All Grades' || ex.grade === sel);
+    }
+
+    function renderExamsList() {
+      const container = document.getElementById('exams-list-container');
+      if (!container) return;
+      const items = getFilteredExams();
+      if (items.length === 0) {
+        container.innerHTML = `<div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 text-center text-xs text-slate-500">No exams scheduled yet.</div>`;
+        return;
+      }
+      container.innerHTML = items.map(ex => `
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">${escapeHtml(ex.grade)}</span>
+              <span class="text-xs font-extrabold text-indigo-700">${escapeHtml(ex.subject)}</span>
+              <span class="text-xs font-bold text-slate-900">• ${escapeHtml(ex.title)}</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-1">📅 <strong>${escapeHtml(ex.examDate)}</strong> &nbsp;|&nbsp; ⏰ <strong>${escapeHtml(ex.startTime)} - ${escapeHtml(ex.endTime)}</strong> &nbsp;|&nbsp; 📍 ${escapeHtml(ex.venue)}</p>
+          </div>
+          <button type="button" onclick="deleteExam('${escapeHtml(ex.id)}')" class="self-end sm:self-center px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function shareExamTimetableWhatsApp(gradeFilter = null) {
+      const sel = gradeFilter || document.getElementById('exam-filter-grade')?.value || 'ALL';
+      const items = getFilteredExams(sel);
+      const rows = items.length > 0 ? items.map((ex, idx) => `${idx + 1}. *${ex.subject}* (${ex.grade}) - ${ex.title}\n   📅 ${ex.examDate} | ⏰ ${ex.startTime}-${ex.endTime} | 📍 ${ex.venue}`) : ['No exams scheduled yet.'];
+      const msg = encodeURIComponent([`*${appState.className || 'LuminaZ'} — Exam Time Table*`, `*Scope:* ${sel}`, '━━━━━━━━━━━━━━━━━━━━', ...rows].join('\n'));
+      window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function printExamTimetablePdf(gradeFilter = null) {
+      const sel = gradeFilter || document.getElementById('exam-filter-grade')?.value || 'ALL';
+      const items = getFilteredExams(sel);
+      const rowsHtml = items.map((ex, idx) => `<tr><td style="padding:10px; border-bottom:1px solid #e2e8f0;">${idx + 1}</td><td style="padding:10px; border-bottom:1px solid #e2e8f0; font-weight:700;">${escapeHtml(ex.examDate)}</td><td style="padding:10px; border-bottom:1px solid #e2e8f0;">${escapeHtml(ex.startTime)} - ${escapeHtml(ex.endTime)}</td><td style="padding:10px; border-bottom:1px solid #e2e8f0; font-weight:700; color:#4338ca;">${escapeHtml(ex.subject)}</td><td style="padding:10px; border-bottom:1px solid #e2e8f0;">${escapeHtml(ex.title)}</td><td style="padding:10px; border-bottom:1px solid #e2e8f0;">${escapeHtml(ex.grade)}</td><td style="padding:10px; border-bottom:1px solid #e2e8f0;">${escapeHtml(ex.venue)}</td></tr>`).join('');
+      document.getElementById('print-area').innerHTML = `<div style="max-width:780px; margin:0 auto; font-family:Inter,'Noto Sans Sinhala',sans-serif; color:#0f172a;"><h2 style="margin:0; font-size:22px; font-weight:800;">${escapeHtml(appState.className || 'LuminaZ')} — Exam Time Table</h2><table style="width:100%; border-collapse:collapse; font-size:12px; margin-top:14px;"><thead><tr style="background:#f1f5f9; text-align:left;"><th style="padding:10px;">#</th><th style="padding:10px;">Date</th><th style="padding:10px;">Time</th><th style="padding:10px;">Subject</th><th style="padding:10px;">Exam</th><th style="padding:10px;">Grade</th><th style="padding:10px;">Venue</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+      window.print();
+    }
+
+    function downloadExamTimetableImage(gradeFilter = null) {
+      const sel = gradeFilter || document.getElementById('exam-filter-grade')?.value || 'ALL';
+      const items = getFilteredExams(sel);
+      const canvas = document.createElement('canvas');
+      canvas.width = 960;
+      const rowHeight = 52;
+      const tableHeight = Math.max(140, (items.length + 1) * rowHeight + 30);
+      canvas.height = 140 + tableHeight + 60;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, canvas.width, 115);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 26px Inter, sans-serif'; ctx.fillText(`EXAM TIME TABLE (${sel})`, 36, 72);
+      let y = 160;
+      (items.length > 0 ? items : [{ examDate: '-', startTime: '', endTime: '', subject: 'No exams scheduled', title: '', grade: '', venue: '' }]).forEach((ex, i) => {
+        ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#f1f5f9'; ctx.fillRect(36, y, canvas.width - 72, rowHeight);
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 15px Inter, sans-serif';
+        ctx.fillText(`${ex.examDate} | ${ex.startTime}-${ex.endTime} | ${ex.subject} (${ex.grade}) - ${ex.venue}`, 52, y + 32);
+        y += rowHeight;
+      });
+      const link = document.createElement('a');
+      link.download = `luminaz-exam-timetable.png`;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Exam Time Table Image (PNG) downloaded!', 'success');
+    }
+
+    // =========================================================================
+    // 7. STUDENT PORTAL RENDERING
+    // =========================================================================
+    function showStudentPortal(studentId) {
+      const st = appState.students.find(s => s.id === studentId);
+      if (!st) { logout(); return; }
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('student-view').classList.remove('hidden');
+      document.getElementById('logout-btn').classList.remove('hidden');
+      document.getElementById('sp-id-badge').textContent = st.id;
+      document.getElementById('sp-name').textContent = st.name;
+      document.getElementById('sp-grade').textContent = st.grade;
+      document.getElementById('sp-parent').textContent = st.parentName || '-';
+      document.getElementById('sp-phone').textContent = st.parentPhone || '-';
+
+      const attEntries = [];
+      Object.keys(appState.attendance || {}).sort().reverse().forEach(dateKey => {
+        const val = appState.attendance[dateKey] && appState.attendance[dateKey][st.id];
+        if (val) attEntries.push({ date: dateKey, status: val });
+      });
+      const presentTotal = attEntries.filter(x => x.status === 'present').length;
+      document.getElementById('sp-att-percent').textContent = `${attEntries.length > 0 ? Math.round((presentTotal / attEntries.length) * 100) : 100}%`;
+      document.getElementById('sp-attendance-list').innerHTML = attEntries.length === 0
+        ? `<p class="text-xs text-slate-400">No attendance records yet.</p>`
+        : attEntries.map(x => `<span class="px-3 py-1.5 rounded-xl text-xs font-bold ${x.status === 'present' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">${escapeHtml(x.date)}: ${x.status.toUpperCase()}</span>`).join('');
+
+      const stMarks = appState.marks.filter(m => m.studentId === st.id);
+      document.getElementById('sp-exams-count').textContent = stMarks.length;
+      document.getElementById('sp-marks-list').innerHTML = stMarks.length === 0
+        ? `<p class="text-xs text-slate-400">No exam marks published yet.</p>`
+        : stMarks.map(m => {
+            const g = computeGrade(m.score);
+            return `<div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100"><div><p class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(m.subject)} — <span class="text-slate-600 font-semibold">${escapeHtml(m.examName)}</span></p><p class="text-[11px] text-slate-400">${escapeHtml(m.date)}</p></div><span class="px-2.5 py-1 rounded-xl text-xs font-extrabold ${g.cls}">${m.score}% (${g.grade})</span></div>`;
+          }).join('');
+
+      const currentMonth = getCurrentMonthISO();
+      const currentFeeObj = (appState.fees[currentMonth] && appState.fees[currentMonth][st.id]) || { paid: false };
+      const feeStatusEl = document.getElementById('sp-fee-status');
+      feeStatusEl.textContent = currentFeeObj.paid ? 'Paid ✓' : 'Pending';
+      feeStatusEl.className = `text-sm sm:text-base font-extrabold mt-1.5 ${currentFeeObj.paid ? 'text-emerald-600' : 'text-amber-600'}`;
+
+      const feeMonths = Object.keys(appState.fees || {}).sort().reverse();
+      document.getElementById('sp-fees-list').innerHTML = feeMonths.map(mKey => {
+        const fObj = (appState.fees[mKey] && appState.fees[mKey][st.id]) || { paid: false, amount: st.monthlyFee || 2500 };
+        return `<div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs"><div><span class="font-extrabold text-slate-800">${escapeHtml(mKey)}</span><span class="text-slate-500 ml-2">${escapeHtml(formatLKR(fObj.amount || st.monthlyFee || 2500))}</span></div><div class="flex items-center gap-2"><span class="font-bold ${fObj.paid ? 'text-emerald-600' : 'text-amber-600'}">${fObj.paid ? 'Paid ✓' : 'Pending'}</span><button type="button" onclick="printFeeReceipt('${escapeHtml(st.id)}', '${escapeHtml(mKey)}')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-bold">🖨️</button>${fObj.paid ? `<button type="button" onclick="sendWhatsAppReceipt('${escapeHtml(st.id)}', '${escapeHtml(mKey)}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">📲 WA</button>` : ''}</div></div>`;
+      }).join('');
+
+      const relevantHw = appState.homework.filter(h => h.grade === 'All Grades' || h.grade === st.grade);
+      document.getElementById('sp-homework-list').innerHTML = relevantHw.length === 0
+        ? `<p class="text-xs text-slate-400">No homework sheets for your grade right now.</p>`
+        : relevantHw.map(hw => `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2"><div class="flex items-start justify-between gap-2"><div><p class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(hw.title)}</p><p class="text-[11px] text-indigo-700 font-bold">${escapeHtml(hw.subject)} • Due: ${escapeHtml(hw.dueDate)}</p></div><div class="flex items-center gap-1.5"><button type="button" onclick='downloadHomeworkImageData(${JSON.stringify(hw)})' class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">🖼️ Image</button><button type="button" onclick='printHomeworkData(${JSON.stringify(hw)})' class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">📄 PDF</button></div></div><pre class="whitespace-pre-wrap font-sans text-xs text-slate-700">${escapeHtml(hw.questions)}</pre></div>`).join('');
+
+      const stExams = (appState.exams || []).filter(ex => ex.grade === 'All Grades' || ex.grade === st.grade);
+      document.getElementById('sp-exams-list').innerHTML = stExams.length === 0
+        ? `<p class="text-xs text-slate-400">No exams scheduled for your grade right now.</p>`
+        : stExams.map(ex => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"><div><span class="font-extrabold text-indigo-700">${escapeHtml(ex.subject)}</span><span class="text-slate-700 font-bold"> • ${escapeHtml(ex.title)}</span></div><div class="text-slate-600 font-semibold">📅 ${escapeHtml(ex.examDate)} • ⏰ ${escapeHtml(ex.startTime)}-${escapeHtml(ex.endTime)} • 📍 ${escapeHtml(ex.venue)}</div></div>`).join('');
+
+      document.getElementById('sp-notices-list').innerHTML = appState.notices.length === 0
+        ? `<p class="text-xs text-slate-400">No announcements.</p>`
+        : appState.notices.map(n => `<div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/70"><p class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(n.title)}</p><p class="text-xs text-slate-700 mt-1 whitespace-pre-line">${escapeHtml(n.body)}</p><p class="text-[10px] text-slate-400 mt-1">${escapeHtml(n.date)}</p></div>`).join('');
+    }
+
+    // =========================================================================
+    // 8. UTILITIES, BACKUP/RESTORE & INITIALIZATION
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        warning: 'bg-amber-500 text-slate-950',
+        info: 'bg-slate-900 text-white'
+      };
+      const toast = document.createElement('div');
+      toast.className = `px-4 py-2.5 rounded-2xl text-xs font-bold shadow-xl transition ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 250);
+      }, 3000);
+    }
+
+    function askConfirm(text) {
+      document.getElementById('confirm-modal-text').textContent = text;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+      return new Promise(resolve => { confirmResolver = resolve; });
+    }
+
+    function resolveConfirm(choice) {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      if (confirmResolver) {
+        confirmResolver(choice);
+        confirmResolver = null;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('install-app-btn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      showToast('LuminaZ App සාර්ථකව Install කරන ලදී!', 'success');
+    });
+
+    async function triggerAppInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        return;
+      }
+      showToast(/iphone|ipad|ipod/i.test(navigator.userAgent)
+        ? 'Safari හි Share (↑) → "Add to Home Screen" තෝරන්න.'
+        : 'Browser Menu (⋮) → "Install app" හෝ "Add to Home screen" ඔබන්න.', 'info');
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `luminaz-backup-${getTodayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('JSON Backup downloaded!', 'success');
+    }
+
+    async function importJsonBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        appState = normalizeState(JSON.parse(await file.text()));
+        saveLocalState();
+        applyTranslations();
+        rerenderActiveViews();
+        await syncStateToCloud(false);
+        showToast('Backup restored successfully!', 'success');
+      } catch (err) {
+        showToast('Invalid JSON backup file', 'error');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    window.addEventListener('online', () => {
+      showToast('Internet connection restored — syncing...', 'info');
+      manualSync(false);
+    });
+
+    window.addEventListener('offline', () => {
+      setSyncStatus('offline', 'Offline Mode');
+      showToast('Offline mode: changes saved locally.', 'warning');
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyBrandLogos();
+      document.documentElement.lang = appState.lang || 'si';
+      applyTranslations();
+      syncHomeworkPreview();
+      manualSync(false);
+    });
+  </script>
+</body>
+</html>
+```
